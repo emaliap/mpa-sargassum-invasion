@@ -128,12 +128,30 @@ all_surveys_long <- fish_clean |>
     values_to = "value"
   ) |>
   mutate(
+    # Group understory brown algae densities
     species = replace(
       species,
       species %in% understory_brown,
       'den_understory_brown'
-    ), # Group understory brown algae densities
-    species = replace(species, species %in% urchins, 'den_urchins') # Group urchin densities
+    ),
+    # Group urchin densities
+    species = replace(
+      species,
+      species %in% urchins,
+      'den_urchins'
+    )
+  ) |>
+  # Sum urchins and understory brown algae values for a given year, site, and zone
+  summarise(
+    value = sum(value, na.rm = TRUE),
+    .by = c(survey_year, site, protection_zone, species)
+  )
+
+# Pivot wide for statistical models
+all_surveys_wide <- all_surveys_long |>
+  pivot_wider(
+    names_from = species,
+    values_from = value
   )
 
 # Create a summary dataframe with species means per year and protection zone
@@ -156,5 +174,6 @@ zone_mean <- all_surveys_long |>
 
 # Create csv for cleaned and summarized dataframes
 write_csv(all_surveys_long, "output/all_surveys_long.csv")
+write_csv(all_surveys_wide, "output/all_surveys_wide.csv")
 write_csv(year_zone_mean, "output/year_zone_mean.csv")
 write_csv(zone_mean, "output/zone_mean.csv")

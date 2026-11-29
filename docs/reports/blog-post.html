@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>all_surveys_long <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/all_surveys_long.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Rows: 1440 Columns: 5
+<pre><code>Rows: 720 Columns: 5
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr (3): site, protection_zone, species
@@ -185,7 +185,7 @@ dbl (1): mean
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 1: mean S. horneri percent cover over time for each protection zones</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 1:</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>year_zone_mean <span class="sc">|&gt;</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
@@ -231,7 +231,7 @@ dbl (1): mean
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># NEEDS ERROR BARS</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 2: means and standard errors of species biomass, density, percent cover across sites within different protection zones</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 2:</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>zone_mean <span class="sc">|&gt;</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(</span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
@@ -271,7 +271,7 @@ dbl (1): mean
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 3: boxplot of all species over time for each protection zones</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 3:</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>all_surveys_long <span class="sc">|&gt;</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
@@ -322,6 +322,9 @@ dbl (1): mean
 <p>Caselle, Jennifer E., Kathryn Davis, and Lindsay M. Marks. 2017. “Marine Management Affects the Invasion Success of a Non-Native Species in a Temperate Reef System in California, USA.” <em>Ecology Letters</em> 21 (1): 43–53. <a href="">https://doi.org/10.1111/ele.12869</a>.</p>
 <p>Marks, Lindsay M., Daniel C. Reed, and Sally J. Holbrook. 2020. “Niche Complementarity and Resistance to Grazing Promote the Invasion Success of <em>Sargassum Horneri</em> in North America.” <em>Diversity</em> 12 (2): 54. <a href="">https://doi.org/10.3390/d12020054</a>.</p>
 <p>Mark H. Carr, Jennifer E. Caselle, Daniel P. Malone, Avrey Parsons-Field, &amp; Katelin D. Seeto. (2026). <em>PISCO Kelp Forest Community Surveys</em>. PISCO MN. <a href="">doi:10.6085/AA/PISCO_kelpforest.1.11</a>.</p>
+</section>
+<section id="questions-for-feedback" class="level2">
+<h2 class="anchored" data-anchor-id="questions-for-feedback">Questions for feedback</h2>
 </section>
 </section>
 

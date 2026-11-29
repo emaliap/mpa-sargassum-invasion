@@ -1,0 +1,121 @@
+survey_year,site,protection_zone,bm_spul,den_understory_brown,den_urchins,den_panint,cover_sarhor,cover_erectred
+2016,anacapa_east_isle_cen,Old SMR,0.503294211,223,21,2.25,0,34.975
+2016,anacapa_east_isle_e,Old SMR,1.202004911,213.25,26,2.5,0,27.5
+2016,anacapa_east_isle_w,Old SMR,0.375222808,264.75,9.25,1.75,1.65,25
+2016,anacapa_lighthouse_reef_cen,Reference,0.309336554,0,306,0,0,10
+2016,anacapa_lighthouse_reef_e,Reference,0.143153283,0,161.75,0.75,1.65,2.475
+2016,anacapa_lighthouse_reef_w,Reference,0.167373698,13,523.25,0,3.325,5.825
+2016,anacapa_middle_isle_cen,New SMR,1.165621781,29,13,2,5.85,27.475
+2016,anacapa_middle_isle_e,New SMR,0.21586183,77,15.25,2.75,7.475,20.875
+2016,anacapa_middle_isle_w,New SMR,0.182522152,4.25,37.25,2.5,17.475,11.675
+2016,anacapa_west_isle_cen,SMCA,0.974897464,181.25,58.25,0.5,14.175,16.65
+2016,anacapa_west_isle_e,SMCA,0.793041406,108.25,90.75,0.25,25,12.475
+2016,anacapa_west_isle_w,SMCA,1.385490907,108,115.5,0.25,2.5,10
+2017,anacapa_east_isle_cen,Old SMR,0.293028408,209.25,15,7,0,26.65
+2017,anacapa_east_isle_e,Old SMR,0.61670322,172.5,28,3.5,0,17.5
+2017,anacapa_east_isle_w,Old SMR,1.168042262,298.25,3.75,3,0,20
+2017,anacapa_lighthouse_reef_cen,Reference,0.893616926,1.75,698.75,1.25,0,3.325
+2017,anacapa_lighthouse_reef_e,Reference,0.356614862,3.5,175.5,1,0,10.9
+2017,anacapa_lighthouse_reef_w,Reference,0.449813607,1.25,920.75,0.5,5,19.175
+2017,anacapa_middle_isle_cen,New SMR,0.52335773,7.5,3,1.25,4.175,14.175
+2017,anacapa_middle_isle_e,New SMR,0.299722721,90.75,22.25,2,0,35
+2017,anacapa_middle_isle_w,New SMR,0.069400542,0,46.25,6.5,18.35,9.15
+2017,anacapa_west_isle_cen,SMCA,2.065736412,11,124.25,0,10,23.3
+2017,anacapa_west_isle_e,SMCA,0.540896584,44,141.5,1.5,3.325,15.05
+2017,anacapa_west_isle_w,SMCA,0.880995815,4.25,66.25,0.25,1.675,12.5
+2018,anacapa_east_isle_cen,Old SMR,1.141927147,300,21,2.75,0,29.15
+2018,anacapa_east_isle_e,Old SMR,1.053425814,127.5,38.75,2,0,16.65
+2018,anacapa_east_isle_w,Old SMR,0.169504646,208.5,13,5,0,19.975
+2018,anacapa_lighthouse_reef_cen,Reference,0.490767689,4.5,796.75,3.25,0,8.325
+2018,anacapa_lighthouse_reef_e,Reference,0.456744884,11.25,367.5,0,0.825,3.325
+2018,anacapa_lighthouse_reef_w,Reference,0.83983764,18.5,1975,0,0,4.175
+2018,anacapa_middle_isle_cen,New SMR,1.258133029,10.25,8,2.25,0,6.625
+2018,anacapa_middle_isle_e,New SMR,0.300352229,103.25,29.25,5,0,15
+2018,anacapa_middle_isle_w,New SMR,0.572155663,2.5,62.25,8.25,0,12.475
+2018,anacapa_west_isle_cen,SMCA,0.779499059,21.5,119.75,0.75,0.825,11.675
+2018,anacapa_west_isle_e,SMCA,0.971433038,7.25,228.75,0.25,0,4.175
+2018,anacapa_west_isle_w,SMCA,0.999107533,2,124.25,0,0,5
+2019,anacapa_east_isle_cen,Old SMR,2.882048887,299.75,18.5,5.5,0,25.05
+2019,anacapa_east_isle_e,Old SMR,0.653196949,189,10,0.75,0,10.825
+2019,anacapa_east_isle_w,Old SMR,0.318449186,203.5,5.5,2,0.825,26.675
+2019,anacapa_lighthouse_reef_cen,Reference,0.522502988,4.75,495.5,0.25,8.35,11.65
+2019,anacapa_lighthouse_reef_e,Reference,1.405587794,5.5,360.5,1,0.825,3.3
+2019,anacapa_lighthouse_reef_w,Reference,0.412197472,12.25,1060.25,0.25,0,3.325
+2019,anacapa_middle_isle_cen,New SMR,1.356679048,28.5,10.75,2.75,1.675,15.825
+2019,anacapa_middle_isle_e,New SMR,0.361351804,62.5,24.5,1.5,0.825,19.975
+2019,anacapa_middle_isle_w,New SMR,0.297571499,15.25,46.75,4.75,1.675,10.8
+2019,anacapa_west_isle_cen,SMCA,1.068101429,118.75,152.5,0.5,4.175,16.65
+2019,anacapa_west_isle_e,SMCA,0.854880097,13,121.75,0.75,7.5,8.35
+2019,anacapa_west_isle_w,SMCA,2.155748506,25.5,140.25,0,0,5
+2020,anacapa_east_isle_cen,Old SMR,0.280352974,184.75,11.75,5.5,0,14.15
+2020,anacapa_east_isle_e,Old SMR,1.425952159,282.5,63.5,4.25,0.825,12.475
+2020,anacapa_east_isle_w,Old SMR,0.353491502,135.25,8.75,5.25,2.5,15.85
+2020,anacapa_lighthouse_reef_cen,Reference,0.432137601,26.5,515.25,0.75,13.325,0.825
+2020,anacapa_lighthouse_reef_e,Reference,0.498191251,1.25,168.75,0.75,0,0.825
+2020,anacapa_lighthouse_reef_w,Reference,0.652399221,4.5,980,0,10,0.825
+2020,anacapa_middle_isle_cen,New SMR,0.875308026,41,22.5,8.5,2.475,15
+2020,anacapa_middle_isle_e,New SMR,0.699596621,86.25,29,3.75,0.825,15
+2020,anacapa_middle_isle_w,New SMR,0.09465037,1,73.75,4.5,14.175,4.95
+2020,anacapa_west_isle_cen,SMCA,0.868756349,43,99.5,0,0.825,10
+2020,anacapa_west_isle_e,SMCA,0.322559238,4.75,167.75,0.25,4.15,4.15
+2020,anacapa_west_isle_w,SMCA,1.900252781,4.75,165,0.25,0.825,15
+2021,anacapa_east_isle_cen,Old SMR,0.651054765,132.5,20.5,4.25,0,20
+2021,anacapa_east_isle_e,Old SMR,0.342020813,179,27.75,6.25,0.825,16.6
+2021,anacapa_east_isle_w,Old SMR,1.211204529,301,12.75,6,0.825,20.85
+2021,anacapa_lighthouse_reef_cen,Reference,0.737434569,12.75,398,0.75,8.35,1.65
+2021,anacapa_lighthouse_reef_e,Reference,0.553845235,16.5,332.25,2.75,1.675,0.825
+2021,anacapa_lighthouse_reef_w,Reference,0.193915306,21.25,1783.75,0.75,0,3.325
+2021,anacapa_middle_isle_cen,New SMR,0.697776622,186.25,15,1.25,9.15,10.775
+2021,anacapa_middle_isle_e,New SMR,1.008986633,260.25,34.75,3.25,0,10
+2021,anacapa_middle_isle_w,New SMR,0.23962256,11.25,54.5,3,11.7,5
+2021,anacapa_west_isle_cen,SMCA,3.793251133,288.25,109.75,0.5,0,8.325
+2021,anacapa_west_isle_e,SMCA,0.899725483,36.75,81.75,0.25,4.175,6.675
+2021,anacapa_west_isle_w,SMCA,1.185583822,35.25,115,2.25,0,7.475
+2022,anacapa_east_isle_cen,Old SMR,0.787251416,240.75,42,14.25,0,29.15
+2022,anacapa_east_isle_e,Old SMR,0.449006344,153.75,45,4.75,0,14.15
+2022,anacapa_east_isle_w,Old SMR,0.215331893,308.25,14.5,10.25,0,9.175
+2022,anacapa_lighthouse_reef_cen,Reference,0.340230347,8.5,625.75,0.5,0,0.825
+2022,anacapa_lighthouse_reef_e,Reference,0.396606308,25.75,182.25,0.25,0,0.825
+2022,anacapa_lighthouse_reef_w,Reference,0.479653513,8.75,873.25,1.25,0,0
+2022,anacapa_middle_isle_cen,New SMR,1.119983952,287.5,15.75,5.25,0.825,10
+2022,anacapa_middle_isle_e,New SMR,0.599417532,390.5,36.5,6,0,12.5
+2022,anacapa_middle_isle_w,New SMR,0.554293752,98,72.75,3.25,5.825,4.975
+2022,anacapa_west_isle_cen,SMCA,2.117105895,173.25,137.75,0.75,0.825,15
+2022,anacapa_west_isle_e,SMCA,1.656730603,38,213,0,0,2.5
+2022,anacapa_west_isle_w,SMCA,2.331445302,52,96.66666667,1.5,0,2.766666667
+2023,anacapa_east_isle_cen,Old SMR,1.539583605,422.5,18.5,4.75,0,20.825
+2023,anacapa_east_isle_e,Old SMR,1.987106827,197.5,39.75,8,0,15.825
+2023,anacapa_east_isle_w,Old SMR,1.020423487,264.5,12.75,12.75,0,12.475
+2023,anacapa_lighthouse_reef_cen,Reference,0.91376534,12.5,402.5,0,0,0
+2023,anacapa_lighthouse_reef_e,Reference,0.009209037,21.25,322,0.75,0,0
+2023,anacapa_lighthouse_reef_w,Reference,0.338173858,14.75,677.75,2,0,1.65
+2023,anacapa_middle_isle_cen,New SMR,0.696944733,415.75,15,3,0.825,4.15
+2023,anacapa_middle_isle_e,New SMR,1.220439497,351,29,6.25,0.825,8.35
+2023,anacapa_middle_isle_w,New SMR,0.498353496,150.5,133.25,3.25,5.825,5
+2023,anacapa_west_isle_cen,SMCA,1.404146113,265.5,131.25,0.25,0,12.5
+2023,anacapa_west_isle_e,SMCA,1.125738886,63,83,0.25,0.825,0.825
+2023,anacapa_west_isle_w,SMCA,2.072454441,148.8333333,298.50000003,1.166666667,1.116666667,1.65
+2024,anacapa_east_isle_cen,Old SMR,0.462489799,155.25,34.25,6,0.825,16.675
+2024,anacapa_east_isle_e,Old SMR,0.819806688,235.5,59.75,5.75,0.825,34.125
+2024,anacapa_east_isle_w,Old SMR,0.744485946,244,18.5,8,0,32.525
+2024,anacapa_lighthouse_reef_cen,Reference,0.444775614,17.5,761.5,1.5,1.675,2.5
+2024,anacapa_lighthouse_reef_e,Reference,0.047695058,12.5,206.75,0.5,0,0.825
+2024,anacapa_lighthouse_reef_w,Reference,0.245797862,8,952.25,0,4.15,2.5
+2024,anacapa_middle_isle_cen,New SMR,0.172826355,383.25,27.25,3.25,0.825,5
+2024,anacapa_middle_isle_e,New SMR,0.568674007,363.75,36.5,13.75,0,23.375
+2024,anacapa_middle_isle_w,New SMR,0.309256299,122.75,87.25,5.5,2.5,9.95
+2024,anacapa_west_isle_cen,SMCA,2.275030359,265.5,195.75,1,0.825,3.325
+2024,anacapa_west_isle_e,SMCA,1.261285003,77.5,164.75,1,2.5,5
+2024,anacapa_west_isle_w,SMCA,1.32363987,150.833333333,83,0.166666667,0,3.333333333
+2025,anacapa_east_isle_cen,Old SMR,1.776964678,384.5,38.25,7.25,0,28.325
+2025,anacapa_east_isle_e,Old SMR,1.271892945,265.75,20,5.5,0,19.125
+2025,anacapa_east_isle_w,Old SMR,1.021025621,495.75,17.25,6.75,0,25.025
+2025,anacapa_lighthouse_reef_cen,Reference,0.153903305,40,378.25,0.25,0,0
+2025,anacapa_lighthouse_reef_e,Reference,0.306929775,12.25,263.75,0.5,0,1.675
+2025,anacapa_lighthouse_reef_w,Reference,1.555466691,37.75,723.75,0,0,2.5
+2025,anacapa_middle_isle_cen,New SMR,0.482788294,454.25,18.75,1.75,0,5.8
+2025,anacapa_middle_isle_e,New SMR,1.369074252,451.25,38.25,7.25,0,30.825
+2025,anacapa_middle_isle_w,New SMR,0.425253709,170,88,1.75,0,13.275
+2025,anacapa_west_isle_cen,SMCA,1.603710207,386.25,89.25,1.25,0,10.825
+2025,anacapa_west_isle_e,SMCA,1.323241489,206.5,119.75,0.25,0,5.825
+2025,anacapa_west_isle_w,SMCA,5.160224188,153.666666667,71.16666667,1.166666667,0,7.216666667

@@ -136,23 +136,33 @@ all_surveys_long <- fish_clean |>
     values_to = "value"
   ) |>
   mutate(
+    # Group understory brown algae densities
     species = replace(
       species,
       species %in% understory_brown,
       'den_understory_brown'
-    ), # Group understory brown algae densities
-    species = replace(species, species %in% urchins, 'den_urchins') # Group urchin densities
+    ),
+    # Group urchin densities
+    species = replace(
+      species,
+      species %in% urchins,
+      'den_urchins'
+    )
+  ) |>
+  # Sum urchins and understory brown algae values for a given year, site, and zone, so no duplicate rows detected during mutate
+  summarise(
+    value = sum(value, na.rm = TRUE),
+    .by = c(survey_year, site, protection_zone, species)
   )
 ```
 
-ISSUE WITH THIS AFTER GROUPING BROWN ALGAE, BUT MIGHT NOT BE NECESSARY FOR MODELING?
 ```{r}
-# # Pivot wide for statistical models
-# all_surveys_wide <- all_surveys_long |>
-#   pivot_wider(
-#     names_from = species,
-#     values_from = value
-#   )
+# Pivot wide for statistical models
+all_surveys_wide <- all_surveys_long |>
+  pivot_wider(
+    names_from = species,
+    values_from = value
+  )
 ```
 
 ```{r}
@@ -254,7 +264,6 @@ zone_mean |>
   facet_wrap(~species, ncol = 2, scales = "free_y")
 ```
 
-WANT TO SHOW RAW DATA AND VARIABILITY SOMEHOW
 ```{r}
 # Figure 3: boxplot of all species over time for each protection zones
 all_surveys_long |>
@@ -292,7 +301,6 @@ all_surveys_long |>
 ```
 
 ## Statistical model exploration
-CAN'T RUN THIS UNTIL THE WIDE FORMAT IS FIXED
 ```{r} 
 sarhor_zone_lm <- lm(
   cover_sarhor ~ protection_zone,

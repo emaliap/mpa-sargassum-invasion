@@ -72,7 +72,7 @@ zone_mean <- read_csv("output/zone_mean.csv")
 ```
 
 ```{r}
-# Figure 1: mean S. horneri percent cover over time for each protection zones
+# Figure 1:
 year_zone_mean |>
   ggplot(
     mapping = aes(
@@ -112,7 +112,7 @@ year_zone_mean |>
 
 ```{r}
 # NEEDS ERROR BARS
-# Figure 2: means and standard errors of species biomass, density, percent cover across sites within different protection zones
+# Figure 2:
 zone_mean |>
   ggplot(
     mapping = aes(
@@ -146,7 +146,7 @@ zone_mean |>
 ```
 
 ```{r}
-# Figure 3: boxplot of all species over time for each protection zones
+# Figure 3:
 all_surveys_long |>
   ggplot(
     mapping = aes(
