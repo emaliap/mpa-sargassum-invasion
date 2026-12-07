@@ -302,26 +302,54 @@ all_surveys_long |>
 
 ## Statistical model exploration
 ```{r} 
-sarhor_zone_lm <- lm(
-  cover_sarhor ~ protection_zone,
-  all_surveys_wide
+# Convert sarhor percent cover to proportion
+prop_sarhor_df <- all_surveys_wide |>
+  mutate(
+    prop_sarhor = cover_sarhor / 100,
+    n = n(),
+    prop_sarhor_squeeze = (prop_sarhor * (n - 1) + 0.5) / n # Squeeze the data to be within 0 and 1
+  ) |>
+  select(
+    survey_year,
+    site,
+    protection_zone,
+    prop_sarhor,
+    prop_sarhor_squeeze
+  )
+```
+
+```{r}
+# Check how many sarhor measurements were 0
+mean(prop_sarhor_df$prop_sarhor == 0)
+
+# Plot the distribution of sarhor proportions
+prop_sarhor_df |> ggplot(aes(prop_sarhor)) + geom_histogram(binwidth = 0.01)
+```
+
+52% of S. horneri measurements were 0 and squeezed for this model. This may bias the results and should be noted.
+
+```{r}
+library(betareg)
+
+# Fit the beta regression model
+betareg_model <- betareg(
+  prop_sarhor_squeeze ~ protection_zone + survey_year,
+  data = prop_sarhor_df
 )
-summary(sarhor_zone_lm)
+summary(betareg_model)
 ```
 
 ```{r}
-sarhor_zone_year_site_lm <- lm(
-  cover_sarhor ~ protection_zone * site + survey_year,
-  all_surveys_wide
-)
-summary(sarhor_zone_year_site_lm)
-```
+# Should I do zero-one inflated beta regression because of large amount of zeros?
 
-```{r}
-anova(sarhor_zone_lm, sarhor_zone_year_site_lm)
-```
+# ERROR WHEN TRYING TO INSTALL THE PACKAGE
+# library(glmmTMB)
 
-## Regression visualizations
-```{r}
-
+# # Fit the zero-one inflated beta regression model
+# zoib_model <- glmmTMB(
+#   prop_sarhor ~ protection_zone,
+#   ziformula = ~ protection_zone,
+#   family = beta_family(),
+#   data = prop_sarhor_df
+# )
 ```

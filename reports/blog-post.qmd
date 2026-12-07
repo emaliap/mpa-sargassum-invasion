@@ -1,4 +1,18 @@
-# Title...
+---
+title: "Effects of marine management on algae invasion"
+description: "Statistical analysis of how different levels of marine management affect the invasion success of *Sargassum horneri* at Anacapa Island"
+date: 12-11-2026
+categories: [R, MEDS, Statistics]
+bibliography: references.bib
+citation: 
+    url: https://emaliap.github.io/posts/2026-12-11-mpa-sargassum-invasion-blog/
+image: .jpeg
+draft: false # Determines if render on website
+message: false
+warning: false
+---
+
+# Effects of marine management on algae invasion
 
 ## Introduction
 
@@ -22,7 +36,21 @@ Established in 1999, PISCO is a collaborative longterm monitoring program along 
 
 ## Statistical model methods
 
-INSERT DAG HERE!!!
+```{mermaid}
+flowchart LR
+zone(Protection zone) --> |1| urchin_pred(Urchin predator density)
+urchin_pred --> |2| urchin(Urchin density)
+urchin --> |3| brown(Native understory brown algae density)
+urchin --> |4| red(Native red algae pct. cover)
+urchin --> |5| sarhor(Sargassum horneri pct. cover)
+brown --> |6| sarhor
+red --> |7| sarhor
+env(Environmental & habitat characteristics) --> |8| urchin_pred
+env --> |8| urchin
+env --> |8| brown
+env --> |8| red
+env --> |8| sarhor
+```
 
 1. Protection zone affects urchin predators density by determining if they are fished or not
 2. Urchin predator density affect urchin density through consumption
@@ -35,14 +63,24 @@ INSERT DAG HERE!!!
 
 The variables from the DAG that are included in the data are: Protection zone, urchin predator density, urchin density, native understory brown algae density, native red algae percent cover, and *S. horneri* percent cover.
 
-The variables from the DAG that are not included in the data are: Environmental/habitat charachteristics. There are some exeptions, such as depth of transect.
+The variables from the DAG that are not included in the data are: Environmental/habitat characteristics
 
 The missing variables may bias the results if there a significant environmental/habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak)
 
 **Model:** 
-*Sargassum horneri* density = ....
+
+$$
+\begin{aligned}
+\text{\textit{S. horneri} percent cover} &\sim \text{Beta}(\mu, \phi) \\
+\text{logit}(\mu) &= \beta_0 + \beta_1 \text{Old SMR} + \beta_2 \text{Reference} + \beta_3 \text{SMCA}
+\end{aligned}
+$$
+
+The reference level for the equation above is New SMR
 
 **Predictor variables**
+
+CHANGE IF FOR LOOKING AT DIRECT EFFECT
 
 Categorical: Protection zone
 
@@ -50,17 +88,15 @@ Continuous: Native red algae percent cover, native understory brown algae densit
 
 **Response variable**
 
-*Sargassum horneri* percent cover is continuous and bound from 0 to 100 percent
+*Sargassum horneri* percent cover is continuous and bound from 0 to 100 percent.
 
 **Hypothesis**
 
-H0 - NEEDS UPDATE (There is no statistically significant difference between the different protection zones for these variables: *S. horneri* percent cover, urchin predator density, urchin density, native understory brown algae density, and native red algae percent cover)
+H0 - *S. horneri* percent cover is equal between all protection zones.
 
-HA - NEEDS UPDATE (There is a statistically significant difference between the different protection zones for these variables: *S. horneri* percent cover, urchin predator density, urchin density, native understory brown algae density, and native red algae percent cover)
+HA - There is a statistically significant difference in *S. horneri* percent cover for at least one protection zones.
 
 ## Statistical model results
-
-Model estimates are presented with appropriate uncertainty
 
 ```{r}
 library(tidyverse)
@@ -146,6 +182,16 @@ zone_mean |>
 ```
 
 ```{r}
+# Create variable with names for facet wrap figures
+facet_labels <- c(
+  bm_spul = "CA sheephead biomass (kg/tx)",
+  cover_erectred = "Fleshy red algae percent cover",
+  cover_sarhor = "Sargassum horneri percent cover",
+  den_panint = "CA spiny lobster density (n/tx)",
+  den_understory_brown = "Understory brown algae density (n/tx)",
+  den_urchins = "Urchin density (n/tx)"
+)
+
 # Figure 3:
 all_surveys_long |>
   ggplot(
@@ -156,7 +202,7 @@ all_surveys_long |>
     )
   ) +
   geom_point() +
-  stat_summary(fun = mean, geom = "line", linewidth = 1) + # Add a line for the mean of each zone per year
+  stat_summary(fun = mean, geom = "line", linewidth = 0.7) + # Add a line for the mean of each zone per year
   scale_colour_manual(
     values = c(
       "New SMR" = "#56B4E9",
@@ -176,9 +222,17 @@ all_surveys_long |>
   theme(
     panel.background = element_blank(), # Remove grey space
     panel.grid.major = element_blank(), # Remove lines
-    panel.grid.minor = element_blank() # Remove lines
+    panel.grid.minor = element_blank(), # Remove lines
+    strip.background = element_rect(fill = NA, color = NA), # Remove facet background
+    strip.text = element_text(color = "black", face = "bold", size = 11), # Change facet label text
+    legend.title = element_text(face = "bold") # Bold legend text
   ) +
-  facet_wrap(~species, ncol = 2, scales = "free_y")
+  facet_wrap(
+    ~species,
+    ncol = 2,
+    scales = "free_y",
+    labeller = as_labeller(facet_labels)
+  )
 ```
 
 ## Conclusion
@@ -192,5 +246,3 @@ Caselle, Jennifer E., Kathryn Davis, and Lindsay M. Marks. 2017. “Marine Manag
 Marks, Lindsay M., Daniel C. Reed, and Sally J. Holbrook. 2020. “Niche Complementarity and Resistance to Grazing Promote the Invasion Success of *Sargassum Horneri* in North America.” *Diversity* 12 (2): 54. [https://doi.org/10.3390/d12020054]().
 
 Mark H. Carr, Jennifer E. Caselle, Daniel P. Malone, Avrey Parsons-Field, & Katelin D. Seeto. (2026). *PISCO Kelp Forest Community Surveys*. PISCO MN. [doi:10.6085/AA/PISCO_kelpforest.1.11]().
-
-## Questions for feedback
