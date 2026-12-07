@@ -339,6 +339,8 @@ betareg_model <- betareg(
 summary(betareg_model)
 ```
 
+When holding year constant, there is a statistically significant difference in the log odds of S. horneri proportion between New SMR and Old SMR, as well as New SMR and Reference. 
+
 ```{r}
 # Should I do zero-one inflated beta regression because of large amount of zeros?
 

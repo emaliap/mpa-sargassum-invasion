@@ -1,4 +1,4 @@
----
+<!-- ---
 title: "Effects of marine management on algae invasion"
 description: "Statistical analysis of how different levels of marine management affect the invasion success of *Sargassum horneri* at Anacapa Island"
 date: 12-11-2026
@@ -10,7 +10,7 @@ image: .jpeg
 draft: false # Determines if render on website
 message: false
 warning: false
----
+--- -->
 
 # Effects of marine management on algae invasion
 
@@ -158,7 +158,6 @@ zone_mean |>
     )
   ) +
   geom_col(position = "dodge2") +
-  #geom_errorbar(aes(ymin = lower, ymax = upper), position_dodge2(width = 0.5, padding = 0.5)) +
   scale_fill_manual(
     values = c(
       "New SMR" = "#56B4E9",
@@ -225,7 +224,8 @@ all_surveys_long |>
     panel.grid.minor = element_blank(), # Remove lines
     strip.background = element_rect(fill = NA, color = NA), # Remove facet background
     strip.text = element_text(color = "black", face = "bold", size = 11), # Change facet label text
-    legend.title = element_text(face = "bold") # Bold legend text
+    legend.title = element_text(face = "bold"), # Bold legend text
+    axis.text.x = element_text(angle = 45, hjust = 1) # Angle years
   ) +
   facet_wrap(
     ~species,
