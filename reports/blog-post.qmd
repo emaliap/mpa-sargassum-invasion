@@ -1,4 +1,4 @@
-<!-- ---
+---
 title: "Effects of marine management on algae invasion"
 description: "Statistical analysis of how different levels of marine management affect the invasion success of *Sargassum horneri* at Anacapa Island"
 date: 12-11-2026
@@ -6,14 +6,14 @@ categories: [R, MEDS, Statistics]
 bibliography: references.bib
 citation: 
     url: https://emaliap.github.io/posts/2026-12-11-mpa-sargassum-invasion-blog/
-image: .jpeg
+image: anacapa.jpeg
 draft: false # Determines if render on website
 execute: 
   message: false
   warning: false
---- -->
+---
 
-# Effects of marine management on algae invasion
+![Anacapa Island, Channel Islands National Park, CA (Photo by Island Packers)](anacapa.jpeg)
 
 ## Introduction
 
@@ -27,6 +27,8 @@ Building off of the 2017 Caselle et al. study, my analysis examines how the comm
 **Research question:** How do different levels of marine management affect the invasion success of *Sargassum horneri* at Anacapa Island?
 </div>
 
+![*Sargassum horneri* (Photo by Katie Davis)](sarhor.jpeg)
+
 ## About the data
 
 My statistical analyses uses data from kelp forest community serveys done by the [Partnership for Interdisciplinary Studies of Coastal Oceans](https://piscoweb.org/) (PISCO). 
@@ -35,8 +37,11 @@ Established in 1999, PISCO is a collaborative longterm monitoring program along 
 
 *S. horneri* and native fleshy red algae percent cover were quantified with a uniform point contact (UPC) method, done at every meter along 30 x 2 m band transects. Native understory brown algae, urchin, and CA spiny lobster densities were quantified on the same 30 x 2 m band transect surveys. CA sheephead were counted and sized on seperate 30 × 2 × 2 m band transects at bottom and midwater depths.
 
+![Map of study area in the Channel Islands (Caselle et al. 2017)](map.jpeg)
+
 ## Data exploration
 ```{r}
+#| code-fold: true
 library(tidyverse)
 library(dplyr)
 library(betareg)
@@ -49,6 +54,7 @@ zone_mean <- read_csv("output/zone_mean.csv")
 ```
 
 ```{r}
+#| code-fold: true
 # Figure 1:
 year_zone_mean |>
   ggplot(
@@ -88,6 +94,7 @@ year_zone_mean |>
 ```
 
 ```{r}
+#| code-fold: true
 # NEEDS ERROR BARS
 # Figure 2:
 zone_mean |>
@@ -122,6 +129,7 @@ zone_mean |>
 ```
 
 ```{r}
+#| code-fold: true
 # Create variable with names for facet wrap figures
 facet_labels <- c(
   bm_spul = "CA sheephead biomass (kg/tx)",
@@ -278,12 +286,13 @@ total_effect_model <- betareg(
   prop_sarhor_squeeze ~ protection_zone * years_since_2016,
   data = beta_reg_df
 )
-summary(total_effect_model)
 ```
 
 Year interacts with protection zone because the slope of how S. horneri percent cover changes over time (Fig. 1) is different between the protection zones. For example, S. horneri percent cover remains consistently low in the Old SMR, but changes more frequently in the three other zones. 
 
 ```{r}
+#| code-fold: true
+
 # Make a data frame of the model coefficients and convert them for easier interpretation
 total_effect_df <- as_tibble(
   coef(summary(total_effect_model))$mean,
@@ -311,6 +320,7 @@ total_effect_df <- as_tibble(
 ```
 
 ```{r}
+#| code-fold: true
 #| label: tbl-total-effect-model-coefficients
 #| tbl-cap: "Coefficients of the total effect beta regression model. The model's reference level is the Reference/non-protected zone"
 
@@ -329,10 +339,11 @@ direct_effect_model <- betareg(
     cover_erectred,
   data = beta_reg_df
 )
-summary(direct_effect_model)
 ```
 
 ```{r}
+#| code-fold: true
+
 # Make a data frame of the model coefficients and convert them for easier interpretation
 direct_effect_df <- as_tibble(
   coef(summary(direct_effect_model))$mean,
@@ -360,6 +371,7 @@ direct_effect_df <- as_tibble(
 ```
 
 ```{r}
+#| code-fold: true
 #| label: tbl-direct-effect-model-coefficients
 #| tbl-cap: "Coefficients of the direct effect beta regression model. The model's reference level is the Reference/non-protected zone"
 
@@ -369,6 +381,8 @@ kable(direct_effect_df, digits = 3) |>
 ```
 
 ## Conclusion
+
+![Native urchin and algae species (Photo by Steve Lonhart)](natives.jpeg)
 
 Interperet evidence
 
