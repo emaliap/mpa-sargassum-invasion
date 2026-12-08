@@ -8,8 +8,9 @@ citation:
     url: https://emaliap.github.io/posts/2026-12-11-mpa-sargassum-invasion-blog/
 image: .jpeg
 draft: false # Determines if render on website
-message: false
-warning: false
+execute: 
+  message: false
+  warning: false
 --- -->
 
 # Effects of marine management on algae invasion
@@ -34,75 +35,15 @@ Established in 1999, PISCO is a collaborative longterm monitoring program along 
 
 *S. horneri* and native fleshy red algae percent cover were quantified with a uniform point contact (UPC) method, done at every meter along 30 x 2 m band transects. Native understory brown algae, urchin, and CA spiny lobster densities were quantified on the same 30 x 2 m band transect surveys. CA sheephead were counted and sized on seperate 30 × 2 × 2 m band transects at bottom and midwater depths.
 
-## Statistical model methods
-
-```{mermaid}
-flowchart LR
-zone(Protection zone) --> |1| urchin_pred(Urchin predator density)
-urchin_pred --> |2| urchin(Urchin density)
-urchin --> |3| brown(Native understory brown algae density)
-urchin --> |4| red(Native red algae pct. cover)
-urchin --> |5| sarhor(Sargassum horneri pct. cover)
-brown --> |6| sarhor
-red --> |7| sarhor
-env(Environmental & habitat characteristics) --> |8| urchin_pred
-env --> |8| urchin
-env --> |8| brown
-env --> |8| red
-env --> |8| sarhor
-```
-
-1. Protection zone affects urchin predators density by determining if they are fished or not
-2. Urchin predator density affect urchin density through consumption
-3. Urchin density affects native understory brown algae density through grazing
-4. Urchin density affects native red algae percent cover through grazing
-5. Urchin density directly affects S. horneri percent cover through grazing
-6. Native understory brown algae density affects S. horneri percent cover through competition
-7. Native red algae percent cover affects S. horneri percent cover through competition
-8. (Confounder) Environmental/habitat characteristics may affect all species densities and percent cover
-
-The variables from the DAG that are included in the data are: Protection zone, urchin predator density, urchin density, native understory brown algae density, native red algae percent cover, and *S. horneri* percent cover.
-
-The variables from the DAG that are not included in the data are: Environmental/habitat characteristics
-
-The missing variables may bias the results if there a significant environmental/habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak)
-
-**Model:** 
-
-$$
-\begin{aligned}
-\text{\textit{S. horneri} percent cover} &\sim \text{Beta}(\mu, \phi) \\
-\text{logit}(\mu) &= \beta_0 + \beta_1 \text{Old SMR} + \beta_2 \text{Reference} + \beta_3 \text{SMCA}
-\end{aligned}
-$$
-
-The reference level for the equation above is New SMR
-
-**Predictor variables**
-
-CHANGE IF FOR LOOKING AT DIRECT EFFECT
-
-Categorical: Protection zone
-
-Continuous: Native red algae percent cover, native understory brown algae density, urchin density, CA spiny lobster density, CA sheephead biomass
-
-**Response variable**
-
-*Sargassum horneri* percent cover is continuous and bound from 0 to 100 percent.
-
-**Hypothesis**
-
-H0 - *S. horneri* percent cover is equal between all protection zones.
-
-HA - There is a statistically significant difference in *S. horneri* percent cover for at least one protection zones.
-
-## Statistical model results
-
+## Data exploration
 ```{r}
 library(tidyverse)
 library(dplyr)
+library(betareg)
+library(kableExtra)
 
 all_surveys_long <- read_csv("output/all_surveys_long.csv")
+all_surveys_wide <- read_csv("output/all_surveys_wide.csv")
 year_zone_mean <- read_csv("output/year_zone_mean.csv")
 zone_mean <- read_csv("output/zone_mean.csv")
 ```
@@ -233,6 +174,198 @@ all_surveys_long |>
     scales = "free_y",
     labeller = as_labeller(facet_labels)
   )
+```
+
+## Statistical model methods
+
+```{mermaid}
+flowchart LR
+zone(Protection zone) --> |1| urchin_pred(Urchin predator density)
+urchin_pred --> |2| urchin(Urchin density)
+urchin --> |3| brown(Native understory brown algae density)
+urchin --> |4| red(Native red algae pct. cover)
+urchin --> |5| sarhor(Sargassum horneri pct. cover)
+brown --> |6| sarhor
+red --> |7| sarhor
+env(Environmental & habitat characteristics) --> |8| urchin_pred
+env --> |8| urchin
+env --> |8| brown
+env --> |8| red
+env --> |8| sarhor
+```
+
+1. Protection zone affects urchin predators density by determining if they are fished or not
+2. Urchin predator density affect urchin density through consumption
+3. Urchin density affects native understory brown algae density through grazing
+4. Urchin density affects native red algae percent cover through grazing
+5. Urchin density directly affects S. horneri percent cover through grazing
+6. Native understory brown algae density affects S. horneri percent cover through competition
+7. Native red algae percent cover affects S. horneri percent cover through competition
+8. (Confounder) Environmental/habitat characteristics may affect all species densities and percent cover
+
+The variables from the DAG that are included in the data are: Protection zone, urchin predator density, urchin density, native understory brown algae density, native red algae percent cover, and *S. horneri* percent cover.
+
+The variables from the DAG that are not included in the data are: Environmental/habitat characteristics
+
+The missing variables may bias the results if there a significant environmental/habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak)
+
+**Model:** 
+
+$$
+\begin{aligned}
+\text{\textit{S. horneri} percent cover} &\sim \text{Beta}(\mu, \phi) \\
+\text{logit}(\mu) &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA}
+\end{aligned}
+$$
+
+The reference level for the equation above is the reference zone (i.e., unprotected sites).
+
+**Predictor variables**
+
+CHANGE IF FOR LOOKING AT TOTAL EFFECT
+
+Categorical: Protection zone
+
+Continuous: Native red algae percent cover, native understory brown algae density, urchin density, CA spiny lobster density, CA sheephead biomass
+
+**Response variable**
+
+*Sargassum horneri* percent cover is continuous and bound from 0 to 100 percent.
+
+**Hypothesis**
+
+H0 - *S. horneri* percent cover is equal between all protection zones.
+
+HA - There is a statistically significant difference in *S. horneri* percent cover for at least one protection zones.
+
+## Statistical model results
+
+```{r} 
+# Convert sarhor percent cover to proportion
+beta_reg_df <- all_surveys_wide |>
+  mutate(
+    years_since_2016 = survey_year - 2016, # Create a column with years since 2016
+    prop_sarhor = cover_sarhor / 100, # Convert percent cover to a proportion
+    n = n(), # Number of observations
+    prop_sarhor_squeeze = (prop_sarhor * (n - 1) + 0.5) / n, # Squeeze the data to be within 0 and 1
+    protection_zone = relevel(factor(protection_zone), ref = 'Reference') # Set the reference level to the 'Reference' protection zone
+  ) |>
+  select(
+    years_since_2016,
+    site,
+    protection_zone,
+    prop_sarhor,
+    prop_sarhor_squeeze,
+    den_understory_brown,
+    den_urchins,
+    cover_erectred
+  )
+```
+
+```{r}
+# Check how many sarhor measurements were 0
+mean(beta_reg_df$prop_sarhor == 0)
+
+# Plot the distribution of sarhor proportions
+beta_reg_df |> ggplot(aes(prop_sarhor)) + geom_histogram(binwidth = 0.01)
+```
+
+52% of S. horneri measurements were 0 and squeezed for this model. This may bias the results and should be noted.
+
+```{r}
+# Fit the beta regression model to look at the total effect of protection zone
+total_effect_model <- betareg(
+  prop_sarhor_squeeze ~ protection_zone * years_since_2016,
+  data = beta_reg_df
+)
+summary(total_effect_model)
+```
+
+Year interacts with protection zone because the slope of how S. horneri percent cover changes over time (Fig. 1) is different between the protection zones. For example, S. horneri percent cover remains consistently low in the Old SMR, but changes more frequently in the three other zones. 
+
+```{r}
+# Make a data frame of the model coefficients and convert them for easier interpretation
+total_effect_df <- as_tibble(
+  coef(summary(total_effect_model))$mean,
+  rownames = "Term"
+) |>
+  mutate(
+    'Proportion estimate' = exp(Estimate) / (1 + exp(Estimate))
+  ) |>
+  rename('Logit estimate' = 'Estimate', 'P value' = 'Pr(>|z|)') |>
+  select(!'z value') |>
+  relocate(
+    `Term`,
+    `Logit estimate`,
+    `Proportion estimate`
+  ) |>
+  mutate(
+    Significance = case_when(
+      `P value` < 0.001 ~ "***",
+      `P value` < 0.01 ~ "**",
+      `P value` < 0.05 ~ "*",
+      `P value` < 0.1 ~ ".",
+      TRUE ~ ""
+    )
+  )
+```
+
+```{r}
+#| label: tbl-total-effect-model-coefficients
+#| tbl-cap: "Coefficients of the total effect beta regression model. The model's reference level is the Reference/non-protected zone"
+
+# Create a table of the summary_census data
+kable(total_effect_df, digits = 3) |>
+  kable_styling(bootstrap_options = "striped")
+```
+
+```{r}
+# Fit the beta regression model to look at mechanisms of algae supression within the different protection zones
+direct_effect_model <- betareg(
+  prop_sarhor_squeeze ~ protection_zone *
+    years_since_2016 +
+    den_urchins +
+    den_understory_brown +
+    cover_erectred,
+  data = beta_reg_df
+)
+summary(direct_effect_model)
+```
+
+```{r}
+# Make a data frame of the model coefficients and convert them for easier interpretation
+direct_effect_df <- as_tibble(
+  coef(summary(direct_effect_model))$mean,
+  rownames = "Term"
+) |>
+  mutate(
+    'Proportion estimate' = exp(Estimate) / (1 + exp(Estimate))
+  ) |>
+  rename('Logit estimate' = 'Estimate', 'P value' = 'Pr(>|z|)') |>
+  select(!'z value') |>
+  relocate(
+    `Term`,
+    `Logit estimate`,
+    `Proportion estimate`
+  ) |>
+  mutate(
+    Significance = case_when(
+      `P value` < 0.001 ~ "***",
+      `P value` < 0.01 ~ "**",
+      `P value` < 0.05 ~ "*",
+      `P value` < 0.1 ~ ".",
+      TRUE ~ ""
+    )
+  )
+```
+
+```{r}
+#| label: tbl-direct-effect-model-coefficients
+#| tbl-cap: "Coefficients of the direct effect beta regression model. The model's reference level is the Reference/non-protected zone"
+
+# Create a table of the summary_census data
+kable(direct_effect_df, digits = 3) |>
+  kable_styling(bootstrap_options = "striped")
 ```
 
 ## Conclusion
