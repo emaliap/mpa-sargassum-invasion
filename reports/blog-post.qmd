@@ -17,29 +17,60 @@ execute:
 
 ## Introduction
 
-Invasions by non-native species negatively alter the structure and function of marine ecosystems and are predicted to increase with climate change. The non-native Asian brown algae *Sargassum horneri* (“devil weed”) has invaded Southern California rocky reef habitats since its introduction in 2003. California's extensive Marine Protected Area (MPA) network provides a unique oportunity to study the cascading effects of different marine management strategies on invasion. 
+Invasions by non-native species negatively alter the structure and function of marine ecosystems and are predicted to increase with climate change [@stachowicz2002]. The non-native Asian brown algae *Sargassum horneri* (“devil weed”) has invaded Southern California rocky reef habitats since its introduction in 2003. California's extensive Marine Protected Area (MPA) network provides a unique oportunity to study the cascading effects of different marine management strategies on invasion [@caselle2017]. 
 
 In the 2017 study “Marine Management Affects the Invasion Success of a Non-Native Species in a Temperate Reef System in California, USA.”, Caselle et al. found that the biological mechanisms leading to *S. horneri* resistance varied with MPA age and protection level. In an old MPA, competition with abundant native algae suppressed *S. horneri*. In a fished urchin barren, herbivory by urchins suppressed *S. horneri*. In a recently established MPA, neither competitive pressure nor grazing pressure were strong enough to suppress *S. horneri*. 
 
-Building off of the 2017 Caselle et al. study, my analysis examines how the community within the new MPA developed. Did *S. horneri* hinder the ability of the benthic community to develop into a healthy state? Or were native species eventually able to suppress *S. horneri*?
+Building off of the @caselle2017 study, my analysis examines how the community within the new MPA developed. Did *S. horneri* hinder the ability of the benthic community to develop into a healthy state? Or were native species eventually able to suppress *S. horneri*?
 
-<div class="dark-green-bg">
-**Research question:** How do different levels of marine management affect the invasion success of *Sargassum horneri* at Anacapa Island?
-</div>
+**Research question:** How do different levels of marine management affect the invasion success of *Sargassum horneri* at Anacapa Island? 
 
 ![*Sargassum horneri* (Photo by Katie Davis)](sarhor.jpeg)
 
 ## About the data
 
-My statistical analyses uses data from kelp forest community serveys done by the [Partnership for Interdisciplinary Studies of Coastal Oceans](https://piscoweb.org/) (PISCO). 
+My statistical analyses uses data from kelp forest community serveys done by the Partnership for Interdisciplinary Studies of Coastal Oceans (PISCO) [@carr2026]. 
 
-Established in 1999, PISCO is a collaborative longterm monitoring program along the US West Coast. Kelp forest monitoring data is collected with SCUBA diver surveys on the density and abundance of macroalgae, invertebrates, and fishes. These data inform important ocean management and policy decisions, such as MPA design.
+Established in 1999, PISCO is a collaborative longterm monitoring program along the West Coast of the United States. Kelp forest monitoring data is collected with SCUBA diver surveys on the density and abundance of macroalgae, invertebrates, and fishes. These data inform important ocean management and policy decisions, such as MPA design.
 
 *S. horneri* and native fleshy red algae percent cover were quantified with a uniform point contact (UPC) method, done at every meter along 30 x 2 m band transects. Native understory brown algae, urchin, and CA spiny lobster densities were quantified on the same 30 x 2 m band transect surveys. CA sheephead were counted and sized on seperate 30 × 2 × 2 m band transects at bottom and midwater depths.
 
-![Map of study area in the Channel Islands (Caselle et al. 2017)](map.jpeg)
+The study region for this analysis is Anacapa Island, one of the Northern Channel Islands in California, where *S. horneri* was first documented in 2009 [@marks2015]. PISCO data were collected from Anacapa Island in four different protection zones: old State Marine Reserve (Old SMR; no-take; established 1978), new State Marine Reserve (New SMR; no-take; established 2003), State Marine Conservation Area (SMCA; commercial and recreational take of CA spiny lobsters and recreational take of pelagic finfish allowed), and reference area (open to fishing). Annual surveys were conducted at three sites within each protection zone. This analysis extends the time series analyzed by @caselle2017 with data from 2016 to 2025. 
 
-## Data exploration
+![Map of study area in the Channel Islands (@caselle2017)](map.jpeg)
+
+## Theorized causal relationships
+
+```{mermaid}
+flowchart LR
+zone(Protection zone) --> |1| urchin_pred(Urchin predator density)
+urchin_pred --> |2| urchin(Urchin density)
+urchin --> |3| brown(Native understory brown algae density)
+urchin --> |4| red(Native red algae pct. cover)
+urchin --> |5| sarhor(Sargassum horneri pct. cover)
+brown --> |6| sarhor
+red --> |7| sarhor
+env(Environmental & habitat characteristics) --> |8| urchin_pred
+env --> |8| urchin
+env --> |8| brown
+env --> |8| red
+env --> |8| sarhor
+```
+
+**Figure 1**   Directed acyclic graph (DAG) of the ___
+
+(1) Protection zone affects urchin predators density by determining if they are fished or not
+(2) Urchin predator density affect urchin density through consumption
+(3) Urchin density affects native understory brown algae density through grazing
+(4) Urchin density affects native red algae percent cover through grazing
+(5) Urchin density directly affects S. horneri percent cover through grazing
+(6) Native understory brown algae density affects S. horneri percent cover through competition
+(7) Native red algae percent cover affects S. horneri percent cover through competition
+(8) Environmental & habitat characteristics may affect all species densities and percent cover 
+
+The variables from the DAG that are included in the PISCO data are protection zone, urchin predator density (CA sheephead biomass and CA spiny lobster density), urchin density, native understory brown algae density, native red algae percent cover, and *S. horneri* percent cover. Environmental and habitat characteristics are not included in the data and will be excluded from the model because it is a confounding variable. EXPLAIN WHICH VARIABLES WILL BE INCLUDED IN THE MODEL!!! Excluding environmental and habitat characteristics may bias the results if a significant environmental or habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak).
+
+## Preliminary data visualization
 ```{r}
 #| code-fold: true
 library(tidyverse)
@@ -55,47 +86,6 @@ zone_mean <- read_csv("output/zone_mean.csv")
 
 ```{r}
 #| code-fold: true
-# Figure 1:
-year_zone_mean |>
-  ggplot(
-    mapping = aes(
-      x = survey_year,
-      y = cover_sarhor,
-      color = protection_zone
-    )
-  ) +
-  geom_point(
-    alpha = 0.7,
-    size = 3
-  ) +
-  geom_line() +
-  scale_colour_manual(
-    values = c(
-      "New SMR" = "#56B4E9",
-      "Old SMR" = "#009E73",
-      "Reference" = "#D55E00",
-      "SMCA" = "#E69F00"
-    )
-  ) +
-  scale_x_continuous(breaks = 2016:2025) +
-  labs(
-    title = "S. horneri cover at Anacapa Island",
-    x = "Year",
-    y = "Percent cover",
-    color = "Protection zone"
-  ) +
-  theme_bw() +
-  theme(
-    panel.background = element_blank(), # Remove grey space
-    panel.grid.major = element_blank(), # Remove lines
-    panel.grid.minor = element_blank(), # Remove lines
-    axis.text.x = element_text(angle = 45, hjust = 1) # Angle years
-  )
-```
-
-```{r}
-#| code-fold: true
-# NEEDS ERROR BARS
 # Figure 2:
 zone_mean |>
   ggplot(
@@ -127,6 +117,12 @@ zone_mean |>
   ) +
   facet_wrap(~species, ncol = 2, scales = "free_y")
 ```
+
+**Figure 2**   Means and standard errors of biomass, density, and percent cover of important, ecologically interacting species across different protection zones at Anacapa Island.
+
+The reference area appears to be an urchin barren, with few urchin predators, high mean urchin density, and almost no native understory brown or fleshy red algae. The old SMR clearly shows the opposite pattern, with mean urchin density close to zero and more native algae, demonstrating stronger top-down control from protected urchin predators. Even thought the newer SMR also has a mean urchin density close to zero, there are more moderate levels of native algae and urchin predators, suggesting that ecosystem recovery takes time. The amount of urchins and native algae inside of the SMCA sits between the SMRs and the reference area. However, the SMCA has the highest mean biomass of CA sheephead and lowest density of CA spiny lobster, suggesting that CA Sheephead are controling the urchins within the SMCA.
+
+Mean *S. horneri* percent cover is highest within the New SMR, lowest within the Old SMR, and moderate within the reference area and SMCA.  
 
 ```{r}
 #| code-fold: true
@@ -184,38 +180,57 @@ all_surveys_long |>
   )
 ```
 
-## Statistical model methods
+**Figure 3**   2016 to 2025 time series of biomass, density, and percent cover of important, ecologically interacting species across different protection zones at Anacapa Island. Points display actual measurements at each site, while lines are the means per protection zone.
 
-```{mermaid}
-flowchart LR
-zone(Protection zone) --> |1| urchin_pred(Urchin predator density)
-urchin_pred --> |2| urchin(Urchin density)
-urchin --> |3| brown(Native understory brown algae density)
-urchin --> |4| red(Native red algae pct. cover)
-urchin --> |5| sarhor(Sargassum horneri pct. cover)
-brown --> |6| sarhor
-red --> |7| sarhor
-env(Environmental & habitat characteristics) --> |8| urchin_pred
-env --> |8| urchin
-env --> |8| brown
-env --> |8| red
-env --> |8| sarhor
+Annual site-level PISCO data (Figure 3) show that the differences among protection zones in Figure 2 persisted throughout the time series. The largest temporal change was in mean native understory brown algal density in the new SMR and SMCA, which increased rose to levels comparable to the Old SMR by 2025. Other native taxa showed year to year variation, but no consistent directional trends.
+
+Now lets take a closer look at *S. horneri* percent cover in Figure 4.
+
+```{r}
+#| code-fold: true
+# Figure 4:
+year_zone_mean |>
+  ggplot(
+    mapping = aes(
+      x = survey_year,
+      y = cover_sarhor,
+      color = protection_zone
+    )
+  ) +
+  geom_point(
+    alpha = 0.7,
+    size = 3
+  ) +
+  geom_line() +
+  scale_colour_manual(
+    values = c(
+      "New SMR" = "#56B4E9",
+      "Old SMR" = "#009E73",
+      "Reference" = "#D55E00",
+      "SMCA" = "#E69F00"
+    )
+  ) +
+  scale_x_continuous(breaks = 2016:2025) +
+  labs(
+    title = "S. horneri cover at Anacapa Island",
+    x = "Year",
+    y = "Percent cover",
+    color = "Protection zone"
+  ) +
+  theme_bw() +
+  theme(
+    panel.background = element_blank(), # Remove grey space
+    panel.grid.major = element_blank(), # Remove lines
+    panel.grid.minor = element_blank(), # Remove lines
+    axis.text.x = element_text(angle = 45, hjust = 1) # Angle years
+  )
 ```
 
-1. Protection zone affects urchin predators density by determining if they are fished or not
-2. Urchin predator density affect urchin density through consumption
-3. Urchin density affects native understory brown algae density through grazing
-4. Urchin density affects native red algae percent cover through grazing
-5. Urchin density directly affects S. horneri percent cover through grazing
-6. Native understory brown algae density affects S. horneri percent cover through competition
-7. Native red algae percent cover affects S. horneri percent cover through competition
-8. (Confounder) Environmental/habitat characteristics may affect all species densities and percent cover
+**Figure 4**   Time series of *S. horneri* invasion in protection zones at Anacapa Island. Data are mean percent cover per protection zone per year from 2016 to 2025.
 
-The variables from the DAG that are included in the data are: Protection zone, urchin predator density, urchin density, native understory brown algae density, native red algae percent cover, and *S. horneri* percent cover.
+*S. horneri* percent cover appears to decrease from 2016 to 2025, reaching zero in each of the protection zones at the end of the time period. All zones also reach zero percent cover in 2018. *S. horneri* percent cover in the old SMR remains consistantly lower than the other three zones, which experience more variation over the time period. 
 
-The variables from the DAG that are not included in the data are: Environmental/habitat characteristics
-
-The missing variables may bias the results if there a significant environmental/habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak)
+## Statistical model methods
 
 **Model:** 
 
@@ -388,8 +403,4 @@ Interperet evidence
 
 ## References
 
-Caselle, Jennifer E., Kathryn Davis, and Lindsay M. Marks. 2017. “Marine Management Affects the Invasion Success of a Non-Native Species in a Temperate Reef System in California, USA.” *Ecology Letters* 21 (1): 43–53. [https://doi.org/10.1111/ele.12869]().
 
-Marks, Lindsay M., Daniel C. Reed, and Sally J. Holbrook. 2020. “Niche Complementarity and Resistance to Grazing Promote the Invasion Success of *Sargassum Horneri* in North America.” *Diversity* 12 (2): 54. [https://doi.org/10.3390/d12020054]().
-
-Mark H. Carr, Jennifer E. Caselle, Daniel P. Malone, Avrey Parsons-Field, & Katelin D. Seeto. (2026). *PISCO Kelp Forest Community Surveys*. PISCO MN. [doi:10.6085/AA/PISCO_kelpforest.1.11]().
