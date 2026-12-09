@@ -43,10 +43,10 @@ The study region for this analysis is Anacapa Island, one of the Northern Channe
 
 ```{mermaid}
 flowchart LR
-zone(Protection zone) --> |1| urchin_pred(Urchin predator density)
+zone(Protection zone) --> |1| urchin_pred(CA sheephead biomass & CA spiny lobster density)
 urchin_pred --> |2| urchin(Urchin density)
 urchin --> |3| brown(Native understory brown algae density)
-urchin --> |4| red(Native red algae pct. cover)
+urchin --> |4| red(Native fleshy red algae pct. cover)
 urchin --> |5| sarhor(Sargassum horneri pct. cover)
 brown --> |6| sarhor
 red --> |7| sarhor
@@ -57,18 +57,18 @@ env --> |8| red
 env --> |8| sarhor
 ```
 
-**Figure 1**   Directed acyclic graph (DAG) of the ___
+**Figure 1**   Directed acyclic graph (DAG) of the theorized causal relationships that connect the protection zone explanatory variable to the *S. horneri* percent cover response variable.
 
 (1) Protection zone affects urchin predators density by determining if they are fished or not
-(2) Urchin predator density affect urchin density through consumption
+(2) CA sheephead biomass & CA spiny lobster density affect urchin density through consumption
 (3) Urchin density affects native understory brown algae density through grazing
-(4) Urchin density affects native red algae percent cover through grazing
+(4) Urchin density affects native fleshy red algae percent cover through grazing
 (5) Urchin density directly affects S. horneri percent cover through grazing
 (6) Native understory brown algae density affects S. horneri percent cover through competition
-(7) Native red algae percent cover affects S. horneri percent cover through competition
+(7) Native fleshy red algae percent cover affects S. horneri percent cover through competition
 (8) Environmental & habitat characteristics may affect all species densities and percent cover 
 
-The variables from the DAG that are included in the PISCO data are protection zone, urchin predator density (CA sheephead biomass and CA spiny lobster density), urchin density, native understory brown algae density, native red algae percent cover, and *S. horneri* percent cover. Environmental and habitat characteristics are not included in the data and will be excluded from the model because it is a confounding variable. EXPLAIN WHICH VARIABLES WILL BE INCLUDED IN THE MODEL!!! Excluding environmental and habitat characteristics may bias the results if a significant environmental or habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak).
+The variables from the DAG that are included in the PISCO data are protection zone, CA sheephead biomass and CA spiny lobster density, urchin density, native understory brown algae density, native fleshy red algae percent cover, and *S. horneri* percent cover. Environmental and habitat characteristics are not included in the data and will be excluded from the model because it is a confounding variable. Excluding environmental and habitat characteristics may bias the results if a significant environmental or habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak).
 
 ## Preliminary data visualization
 ```{r}
@@ -230,47 +230,19 @@ year_zone_mean |>
 
 *S. horneri* percent cover appears to decrease from 2016 to 2025, reaching zero in each of the protection zones at the end of the time period. All zones also reach zero percent cover in 2018. *S. horneri* percent cover in the old SMR remains consistantly lower than the other three zones, which experience more variation over the time period. 
 
-## Statistical model methods
-
-**Model:** 
-
-$$
-\begin{aligned}
-\text{\textit{S. horneri} percent cover} &\sim \text{Beta}(\mu, \phi) \\
-\text{logit}(\mu) &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA}
-\end{aligned}
-$$
-
-The reference level for the equation above is the reference zone (i.e., unprotected sites).
-
-**Predictor variables**
-
-CHANGE IF FOR LOOKING AT TOTAL EFFECT
-
-Categorical: Protection zone
-
-Continuous: Native red algae percent cover, native understory brown algae density, urchin density, CA spiny lobster density, CA sheephead biomass
-
-**Response variable**
-
-*Sargassum horneri* percent cover is continuous and bound from 0 to 100 percent.
-
-**Hypothesis**
-
-H0 - *S. horneri* percent cover is equal between all protection zones.
-
-HA - There is a statistically significant difference in *S. horneri* percent cover for at least one protection zones.
-
-## Statistical model results
+## Statistical models
 
 ```{r} 
-# Convert sarhor percent cover to proportion
+#| code-fold: true
+
 beta_reg_df <- all_surveys_wide |>
   mutate(
     years_since_2016 = survey_year - 2016, # Create a column with years since 2016
     prop_sarhor = cover_sarhor / 100, # Convert percent cover to a proportion
+    prop_erectred = cover_erectred / 100, # Convert percent cover to a proportion
     n = n(), # Number of observations
     prop_sarhor_squeeze = (prop_sarhor * (n - 1) + 0.5) / n, # Squeeze the data to be within 0 and 1
+    prop_erectred_squeeze = (prop_erectred * (n - 1) + 0.5) / n, # Squeeze the data to be within 0 and 1
     protection_zone = relevel(factor(protection_zone), ref = 'Reference') # Set the reference level to the 'Reference' protection zone
   ) |>
   select(
@@ -279,73 +251,218 @@ beta_reg_df <- all_surveys_wide |>
     protection_zone,
     prop_sarhor,
     prop_sarhor_squeeze,
+    prop_erectred,
+    cover_erectred,
+    prop_erectred_squeeze,
     den_understory_brown,
-    den_urchins,
-    cover_erectred
+    den_urchins
   )
 ```
 
+### Model 1: What is the total effect of protection zone on *S. horneri*?
+
+**Model equation**
+
+$$
+\begin{aligned}
+\text{\textit{S. horneri} proportion} &\sim \text{Beta}(\mu, \phi) \\
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\text{logit}(\mu) &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA}
+\end{aligned}
+$$
+ADD YEAR AS AN INTERACTING PREDICTOR!
+The reference level for the equation above is the reference area (i.e., open to fishing).
+
+**Model selection**
+
+A beta regression model was selected to look at the effects of protection zone on *S. horneri* invasion because *S. horneri* percent cover is INSERT REQUIREMENTS FOR BETA REGRESSION RESPONSE VARIABLE.
+
+**Predictor variables** 
+
+Protection zone is a categorical predictor and year is a continuous predictor. Year interacts with protection zone because *S. horneri's* change in percent cover over time (Figure 3) differs between the protection zones.
+
+**Response variable** 
+
+Proportion of *S. horneri* is the response variable, bound between 0 and 1, and was calculated from percent cover.
+
+**Hypotheses**
+
+H0 - *S. horneri* proportion is equal between all protection zones.
+HA - There is a statistically significant difference in *S. horneri* proportion for at least one protection zone.
+
 ```{r}
-# Check how many sarhor measurements were 0
-mean(beta_reg_df$prop_sarhor == 0)
-
-# Plot the distribution of sarhor proportions
-beta_reg_df |> ggplot(aes(prop_sarhor)) + geom_histogram(binwidth = 0.01)
-```
-
-52% of S. horneri measurements were 0 and squeezed for this model. This may bias the results and should be noted.
-
-```{r}
-# Fit the beta regression model to look at the total effect of protection zone
+# Model 1: What is the total effect of protection zone on S. horneri?
 total_effect_model <- betareg(
   prop_sarhor_squeeze ~ protection_zone * years_since_2016,
   data = beta_reg_df
 )
 ```
 
-Year interacts with protection zone because the slope of how S. horneri percent cover changes over time (Fig. 1) is different between the protection zones. For example, S. horneri percent cover remains consistently low in the Old SMR, but changes more frequently in the three other zones. 
+**Results**
 
 ```{r}
 #| code-fold: true
 
-# Make a data frame of the model coefficients and convert them for easier interpretation
 total_effect_df <- as_tibble(
   coef(summary(total_effect_model))$mean,
   rownames = "Term"
 ) |>
-  mutate(
-    'Proportion estimate' = exp(Estimate) / (1 + exp(Estimate))
-  ) |>
-  rename('Logit estimate' = 'Estimate', 'P value' = 'Pr(>|z|)') |>
-  select(!'z value') |>
-  relocate(
-    `Term`,
-    `Logit estimate`,
-    `Proportion estimate`
-  ) |>
-  mutate(
-    Significance = case_when(
-      `P value` < 0.001 ~ "***",
-      `P value` < 0.01 ~ "**",
-      `P value` < 0.05 ~ "*",
-      `P value` < 0.1 ~ ".",
-      TRUE ~ ""
-    )
-  )
-```
+  rename('P value' = 'Pr(>|z|)') |>
+  select(!'z value')
 
-```{r}
-#| code-fold: true
-#| label: tbl-total-effect-model-coefficients
-#| tbl-cap: "Coefficients of the total effect beta regression model. The model's reference level is the Reference/non-protected zone"
-
-# Create a table of the summary_census data
 kable(total_effect_df, digits = 3) |>
   kable_styling(bootstrap_options = "striped")
 ```
 
+**Table 1**   Model 1 results of protection zone effect on *S. horneri* proportion, including the estimated logit, standard error, and P value for each term.
+
+The expected proportion of *S. horneri* in the reference area is `exp(beta_0) / (1 + exp(beta_0))` = 0.03. The only statistically significant difference between protection zones is between the reference and the SMCA proportions, which has a proportion of `exp(beta_0 + beta_3) / (1 + exp(beta_0 + beta_3))` = 0.06. The new SMR has a slightly higher proportion of *S. horneri* compared to the reference, but the estimate is not statistically significant (p = 0.07). There is no statistically significant difference between the change in *S. horneri* proportion over time between the protection zones.
+
+### Model 2:
+
+**Model equation**
+
+$$
+\begin{aligned}
+\text{\textit{S. horneri} proportion} &\sim \text{Beta}(\mu, \phi) \\
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\text{logit}(\mu) &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA}
+\end{aligned}
+$$
+ADD YEAR AS AN INTERACTING PREDICTOR!
+The reference level for the equation above is the reference area (i.e., open to fishing).
+
+**Model selection**
+
+Linear regression models were selected for the urchin density and native understory brown algae density models because INSERT EXPLANATION. A beta regression model was used for the native understory red algae model because INSERT EXPLANATION.
+
+**Predictor variables** 
+
+Protection zone is a categorical predictor and year is a continuous predictor. Year interacts with protection zone in the native understory brown and fleshy red algae models because their temporal change (Figure 2) differs between the protection zones. Year does not interact with protection zone in the urchin model because change in their density is similar for each protection zones (i.e., parallel slopes in Figure 2)
+
+**Response variable** 
+
+Urchin density, native understory brown algae density, and understory red proportion were each a response variable. The proportion of red algae was calculated from the percent cover data. `log1p()` takes the natural log of the density data and adds one because the densities are right skewed and contain zeros.  
+
+**Hypotheses**
+
+H0 - The density or proportion of the mediator species or taxa is equal between all protection zones.
+HA - There is a statistically significant difference in the density or proportion of the mediator species or taxa for at least one protection zone.
+
 ```{r}
-# Fit the beta regression model to look at mechanisms of algae supression within the different protection zones
+# Model 2: Does protection zone affect each mediator species?
+urchin_model <- lm(
+  log1p(den_urchins) ~ protection_zone + years_since_2016,
+  data = beta_reg_df
+)
+brown_model <- lm(
+  log1p(den_understory_brown) ~ protection_zone * years_since_2016,
+  data = beta_reg_df
+)
+red_model <- betareg(
+  prop_erectred_squeeze ~ protection_zone * years_since_2016,
+  data = beta_reg_df
+)
+```
+
+**Results**
+
+```{r}
+#| code-fold: true
+
+urchin_model_df <- as_tibble(
+  coef(summary(urchin_model)),
+  rownames = "Term"
+) |>
+  rename('P value' = 'Pr(>|t|)') |>
+  select(!'t value')
+
+kable(urchin_model_df, digits = 3) |>
+  kable_styling(bootstrap_options = "striped")
+```
+
+**Table 2a**   Model 2 results of protection zone effect on urchin density, including the estimated log, standard error, and P value for each term.
+
+There is a statistically significant difference in urchin density between each protection zone and the reference area. The zones in descending order of urchin denisty are: Reference, SMCA, New SMR, Old SMR. The Reference in 2016 had about `expm1(beta_0)` = 398 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in urchin density between protection zones. Urchin density in each of the zones also increses by about `expm1(year) * 100` = 4.9% per year from 2016 to 2025. 
+
+```{r}
+#| code-fold: true
+
+brown_model_df <- as_tibble(
+  coef(summary(brown_model)),
+  rownames = "Term"
+) |>
+  rename('P value' = 'Pr(>|t|)') |>
+  select(!'t value')
+
+kable(brown_model_df, digits = 3) |>
+  kable_styling(bootstrap_options = "striped")
+```
+
+**Table 2b**   Model 2 results of protection zone effect on native understory brown algal density, including the estimated log, standard error, and P value for each term.
+
+There is a statistically significant difference in native understory brown algal density between each protection zone and the reference area. The zones in descending order of brown algal denisty are: Old SMR, SMCA, New SMR, Reference. The Old SMR area in 2016 had about `expm1(beta_0 + beta_2)` = 198.34 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in native understory brown algal density between protection zones. Change in brown algal density per year is statistically different from the rate of change in the Reference for New SMR and Old SMR. Brown algae density increased the quickest for New SMR. 
+
+```{r}
+#| code-fold: true
+
+red_model_df <- as_tibble(
+  coef(summary(red_model))$mean,
+  rownames = "Term"
+) |>
+  rename('P value' = 'Pr(>|z|)') |>
+  select(!'z value')
+
+kable(red_model_df, digits = 3) |>
+  kable_styling(bootstrap_options = "striped")
+```
+
+**Table 2c**   Model 2 results of protection zone effect on native fleshy red algal proportion, including the estimated logit, standard error, and P value for each term.
+
+There is a statistically significant difference in native fleshy red algal proportion between each protection zone and the reference area. The zones in descending order of red algal proportion are: Old SMR, New SMR, SMCA, Reference. The Old SMR area in 2016 had a red algael proportion of `exp(beta_0 + beta_2) / (1 + exp(beta_0 + beta_2))` = 0.23. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in native fleshy red algal proportion between protection zones. Change in red algal proportion per year is statistically different from the rate of change in the Reference for New SMR and Old SMR. 
+
+### Model 3: Do the mediator species affect S. horneri when protection zone is accounted for?
+
+**Model equation**
+
+$$
+\begin{aligned}
+\text{\textit{S. horneri} proportion} &\sim \text{Beta}(\mu, \phi) \\
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\text{logit}(\mu) &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA}
+\end{aligned}
+$$
+ADD YEAR AS AN INTERACTING PREDICTOR!
+The reference level for the equation above is the reference area (i.e., open to fishing).
+
+**Model selection**
+
+A beta regression model was selected to look at the effects of the mediator species on *S. horneri* invasion because *S. horneri* percent cover is INSERT REQUIREMENTS FOR BETA REGRESSION RESPONSE VARIABLE.
+
+**Predictor variables** 
+
+Protection zone is a categorical predictor and year is a continuous predictor. Year interacts with protection zone because *S. horneri's* change in percent cover over time (Figure ___) differs between the protection zones. Native fleshy red algae percent cover, native understory brown algae density, urchin density are continuous predictor variables. 
+
+**Response variable** 
+
+Proportion of *S. horneri* is the response variable, bound between 0 and 1, and was calculated from percent cover.
+
+**Hypotheses**
+
+H0 - *S. horneri* proportion is ____.
+HA - There is a statistically significant difference in *S. horneri* proportion for at least one ____.
+
+```{r}
+# Model 3: Do the mediator species affect S. horneri, when protection zone is accounted for?
 direct_effect_model <- betareg(
   prop_sarhor_squeeze ~ protection_zone *
     years_since_2016 +
@@ -356,50 +473,43 @@ direct_effect_model <- betareg(
 )
 ```
 
+**Results**
+
 ```{r}
 #| code-fold: true
 
-# Make a data frame of the model coefficients and convert them for easier interpretation
 direct_effect_df <- as_tibble(
   coef(summary(direct_effect_model))$mean,
   rownames = "Term"
 ) |>
-  mutate(
-    'Proportion estimate' = exp(Estimate) / (1 + exp(Estimate))
-  ) |>
-  rename('Logit estimate' = 'Estimate', 'P value' = 'Pr(>|z|)') |>
-  select(!'z value') |>
-  relocate(
-    `Term`,
-    `Logit estimate`,
-    `Proportion estimate`
-  ) |>
-  mutate(
-    Significance = case_when(
-      `P value` < 0.001 ~ "***",
-      `P value` < 0.01 ~ "**",
-      `P value` < 0.05 ~ "*",
-      `P value` < 0.1 ~ ".",
-      TRUE ~ ""
-    )
-  )
-```
+  rename('P value' = 'Pr(>|z|)') |>
+  select(!'z value')
 
-```{r}
-#| code-fold: true
-#| label: tbl-direct-effect-model-coefficients
-#| tbl-cap: "Coefficients of the direct effect beta regression model. The model's reference level is the Reference/non-protected zone"
-
-# Create a table of the summary_census data
 kable(direct_effect_df, digits = 3) |>
   kable_styling(bootstrap_options = "striped")
 ```
+
+**Table 3**   DESCRIPTION
 
 ## Conclusion
 
 ![Native urchin and algae species (Photo by Steve Lonhart)](natives.jpeg)
 
-Interperet evidence
+INFERENCE AND INTERPRETATION OF RESULTS
+
+### Model limitations
+
+```{r}
+#| code-fold: true
+
+# Check how many sarhor measurements were 0
+mean(beta_reg_df$prop_sarhor == 0)
+
+# Check how many erectred measurements were 0
+mean(beta_reg_df$prop_erectred == 0)
+```
+
+52% of *S. horneri* measurements and 3% of native fleshy red algae were 0 and squeezed for this model. This may bias the results and should be noted.
 
 ## References
 
