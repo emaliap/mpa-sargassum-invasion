@@ -17,7 +17,7 @@ execute:
 
 ## Introduction
 
-Invasions by non-native species negatively alter the structure and function of marine ecosystems and are predicted to increase with climate change [@stachowicz2002]. The non-native Asian brown alga, *Sargassum horneri* (“devil weed”), has invaded Southern California rocky reef habitats since its introduction in 2003. California's extensive Marine Protected Area (MPA) network provides a unique oportunity to study the cascading effects of different marine management strategies on invasion [@caselle2017]. 
+Invasions by non-native species negatively alter the structure and function of marine ecosystems and are predicted to increase with climate change [@stachowicz2002]. The non-native Asian brown alga, *Sargassum horneri* (“devil weed”), has invaded Southern California rocky reef habitats since its introduction in 2003. California's extensive Marine Protected Area (MPA) network provides a unique opportunity to study the cascading effects of different marine management strategies on invasion [@caselle2017]. 
 
 In the 2017 study “Marine Management Affects the Invasion Success of a Non-Native Species in a Temperate Reef System in California, USA.”, Caselle et al. found that the biological mechanisms leading to *S. horneri* resistance varied with MPA age and protection level. In an old MPA, competition with abundant native algae suppressed *S. horneri*. In a fished urchin barren, herbivory by urchins suppressed *S. horneri*. In a recently established MPA, neither competitive pressure nor grazing pressure were strong enough to suppress *S. horneri*. 
 
@@ -31,9 +31,9 @@ Building off of the @caselle2017 study, my analysis examines how the community w
 
 My statistical analyses used data from kelp forest community surveys done by the Partnership for Interdisciplinary Studies of Coastal Oceans (PISCO) [@carr2026]. 
 
-Established in 1999, PISCO is a collaborative longterm monitoring program along the West Coast of the United States. Kelp forest monitoring data is collected with SCUBA diver surveys on the density and abundance of macroalgae, invertebrates, and fishes. These data inform important ocean management and policy decisions, such as MPA design.
+Established in 1999, PISCO is a collaborative long-term monitoring program along the West Coast of the United States. Kelp forest monitoring data is collected with SCUBA diver surveys on the density and abundance of macroalgae, invertebrates, and fishes. These data inform important ocean management and policy decisions, such as MPA design.
 
-*S. horneri* and native fleshy red algae percent cover were quantified with a uniform point contact (UPC) method, done at every meter along 30 x 2 m band transects. Native understory brown algae, urchin, and CA spiny lobster densities were quantified on the same 30 x 2 m band transect surveys. CA sheephead were counted and sized on seperate 30 × 2 × 2 m band transects at bottom and midwater depths.
+*S. horneri* and native fleshy red algae percent cover were quantified with a uniform point contact (UPC) method, done at every meter along 30 x 2 m band transects. Native understory brown algae, urchin, and CA spiny lobster densities were quantified on the same 30 x 2 m band transect surveys. CA sheephead were counted and sized on separate 30 × 2 × 2 m band transects at bottom and midwater depths.
 
 The study region for this analysis is Anacapa Island, one of the Northern Channel Islands in California, where *S. horneri* was first documented in 2009 [@marks2015]. PISCO data were collected from Anacapa Island in 4 different protection zones: old State Marine Reserve (Old SMR; no-take; established 1978), new State Marine Reserve (New SMR; no-take; established 2003), State Marine Conservation Area (SMCA; commercial and recreational take of CA spiny lobsters and recreational take of pelagic finfish allowed), and Reference area (open to fishing). Annual surveys were conducted at 3 sites within each protection zone. This analysis extends the time series analyzed by @caselle2017 with data from 2016 to 2025. 
 
@@ -68,7 +68,7 @@ env --> |8| sarhor
 (7) Native fleshy red algal percent cover affects *S. horneri* percent cover through competition
 (8) Environmental & habitat characteristics may affect all species densities and percent cover 
 
-Variables from the DAG that are included in the PISCO data are protection zone, CA sheephead biomass and CA spiny lobster density, urchin density, understory brown algal density, fleshy red algal percent cover, and *S. horneri* percent cover. Environmental and habitat characteristics are not measured in the data and will not be included in the model because they are confounding variable. Excluding environmental and habitat characteristics may bias the results if a significant environmental or habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak).
+Variables from the DAG that are included in the PISCO data are protection zone, CA sheephead biomass and CA spiny lobster density, urchin density, understory brown algal density, fleshy red algal percent cover, and *S. horneri* percent cover. Environmental and habitat characteristics are not measured in the data and will not be included in the model because they are confounding variables. Excluding environmental and habitat characteristics may bias the results if significant environmental or habitat changes went undetected during the study period (e.g., a large die off of urchins from a disease outbreak).
 
 ## Preliminary data visualization
 ```{r}
@@ -79,6 +79,7 @@ library(tidyverse)
 library(dplyr)
 library(betareg)
 library(kableExtra)
+library(patchwork)
 
 all_surveys_long <- read_csv("output/all_surveys_long.csv")
 all_surveys_wide <- read_csv("output/all_surveys_wide.csv")
@@ -87,39 +88,73 @@ zone_mean <- read_csv("output/zone_mean.csv")
 ```
 
 ```{r}
-#| code-fold: true
+# Figure 2 function
+fig2_species <- function(sp, title, measure) {
+  zone_mean |>
+    filter(species == sp) |>
+    ggplot(
+      mapping = aes(
+        x = protection_zone,
+        y = mean,
+        fill = protection_zone
+      )
+    ) +
+    geom_col(position = "dodge2") +
+    geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.2) +
+    annotate(
+      "text",
+      x = -Inf,
+      y = Inf,
+      label = title, # Add the species label
+      hjust = -0.1,
+      vjust = 1.5,
+      size = 4.5
+    ) +
+    scale_y_continuous(expand = expansion(mult = c(0.05, 0.2))) +
+    scale_fill_manual(
+      values = c(
+        "New SMR" = "#56B4E9",
+        "Old SMR" = "#009E73",
+        "Reference" = "#D55E00",
+        "SMCA" = "#E69F00"
+      )
+    ) +
+    labs(
+      x = NULL,
+      y = measure
+    ) +
+    theme_bw() +
+    theme(
+      panel.background = element_blank(), # Remove grey space
+      panel.grid.major = element_blank(), # Remove lines
+      panel.grid.minor = element_blank(), # Remove lines
+      legend.position = "none" # Remove legend
+    )
+}
+
+fig2_spul <- fig2_species("bm_spul", "CA sheephead", "Biomass (kg/tx)")
+fig2_panint <- fig2_species("den_panint", "CA spiny lobster", "Density (n/tx)")
+fig2_urchins <- fig2_species("den_urchins", "Urchins", "Density (n/tx)")
+fig2_sarhor <- fig2_species(
+  "cover_sarhor",
+  "Sargassum horneri",
+  "Percent cover"
+)
+fig2_red <- fig2_species("cover_erectred", "Fleshy red algae", "Percent cover")
+fig2_brown <- fig2_species(
+  "den_understory_brown",
+  "Understory brown algae",
+  "Density (n/tx)"
+)
 
 # Figure 2:
-zone_mean |>
-  ggplot(
-    mapping = aes(
-      x = protection_zone,
-      y = mean,
-      fill = protection_zone
-    )
-  ) +
-  geom_col(position = "dodge2") +
-  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.2) +
-  scale_fill_manual(
-    values = c(
-      "New SMR" = "#56B4E9",
-      "Old SMR" = "#009E73",
-      "Reference" = "#D55E00",
-      "SMCA" = "#E69F00"
-    )
-  ) +
-  labs(
-    x = "",
-    y = ""
-  ) +
-  theme_bw() +
-  theme(
-    panel.background = element_blank(), # Remove grey space
-    panel.grid.major = element_blank(), # Remove lines
-    panel.grid.minor = element_blank(), # Remove lines
-    legend.position = "none" # Remove legend
-  ) +
-  facet_wrap(~species, ncol = 2, scales = "free_y")
+fig2_spul +
+  fig2_panint +
+  fig2_urchins +
+  fig2_sarhor +
+  fig2_red +
+  fig2_brown +
+  plot_layout(ncol = 2, guides = "collect", axes = "collect_x")
 ```
 
 **Figure 2**   Means and standard errors of biomass, density, and percent cover of important, ecologically interacting species across different protection zones at Anacapa Island.
@@ -129,63 +164,81 @@ The Reference appears to be an urchin barren, with few urchin predators, high me
 ```{r}
 #| code-fold: true
 
-# Create variable with names for facet wrap figures
-facet_labels <- c(
-  bm_spul = "CA sheephead biomass (kg/tx)",
-  cover_erectred = "Fleshy red algal percent cover",
-  cover_sarhor = "Sargassum horneri percent cover",
-  den_panint = "CA spiny lobster density (n/tx)",
-  den_understory_brown = "Understory brown algal density (n/tx)",
-  den_urchins = "Urchin density (n/tx)"
+# Figure 3 function
+fig3_species <- function(sp, title, measure) {
+  all_surveys_long |>
+    filter(species == sp) |>
+    ggplot(
+      mapping = aes(
+        x = survey_year,
+        y = value,
+        color = protection_zone
+      )
+    ) +
+    geom_point() +
+    stat_summary(fun = mean, geom = "line", linewidth = 0.7) + # Add a line for the mean of each zone per year
+    annotate(
+      "text",
+      x = -Inf,
+      y = Inf,
+      label = title, # Add the species label
+      hjust = -0.1,
+      vjust = 1.5,
+      size = 4.5
+    ) +
+    scale_colour_manual(
+      values = c(
+        "New SMR" = "#56B4E9",
+        "Old SMR" = "#009E73",
+        "Reference" = "#D55E00",
+        "SMCA" = "#E69F00"
+      )
+    ) +
+    scale_x_continuous(breaks = 2016:2025) +
+    scale_y_continuous(expand = expansion(mult = c(0.05, 0.2))) +
+    labs(
+      x = NULL,
+      y = measure,
+      color = "Protection zone"
+    ) +
+    theme_bw() +
+    theme(
+      panel.background = element_blank(), # Remove grey space
+      panel.grid.major = element_blank(), # Remove lines
+      panel.grid.minor = element_blank(), # Remove lines
+      axis.text.x = element_text(angle = 45, hjust = 1), # Angle years
+    )
+}
+
+fig3_spul <- fig3_species("bm_spul", "CA sheephead", "Biomass (kg/tx)")
+fig3_panint <- fig3_species("den_panint", "CA spiny lobster", "Density (n/tx)")
+fig3_urchins <- fig3_species("den_urchins", "Urchins", "Density (n/tx)")
+fig3_sarhor <- fig3_species(
+  "cover_sarhor",
+  "Sargassum horneri",
+  "Percent cover"
+)
+fig3_red <- fig3_species("cover_erectred", "Fleshy red algae", "Percent cover")
+fig3_brown <- fig3_species(
+  "den_understory_brown",
+  "Understory brown algae",
+  "Density (n/tx)"
 )
 
 # Figure 3:
-all_surveys_long |>
-  ggplot(
-    mapping = aes(
-      x = survey_year,
-      y = value,
-      color = protection_zone
-    )
-  ) +
-  geom_point() +
-  stat_summary(fun = mean, geom = "line", linewidth = 0.7) + # Add a line for the mean of each zone per year
-  scale_colour_manual(
-    values = c(
-      "New SMR" = "#56B4E9",
-      "Old SMR" = "#009E73",
-      "Reference" = "#D55E00",
-      "SMCA" = "#E69F00"
-    )
-  ) +
-  scale_x_continuous(breaks = 2016:2025) +
-  labs(
-    title = "",
-    x = "Year",
-    y = "",
-    color = "Protection zone"
-  ) +
-  theme_bw() +
-  theme(
-    panel.background = element_blank(), # Remove grey space
-    panel.grid.major = element_blank(), # Remove lines
-    panel.grid.minor = element_blank(), # Remove lines
-    strip.background = element_rect(fill = NA, color = NA), # Remove facet background
-    strip.text = element_text(color = "black", face = "bold", size = 11), # Change facet label text
-    legend.title = element_text(face = "bold"), # Bold legend text
-    axis.text.x = element_text(angle = 45, hjust = 1) # Angle years
-  ) +
-  facet_wrap(
-    ~species,
-    ncol = 2,
-    scales = "free_y",
-    labeller = as_labeller(facet_labels)
-  )
+fig3_spul +
+  fig3_panint +
+  fig3_urchins +
+  fig3_sarhor +
+  fig3_red +
+  fig3_brown +
+  plot_layout(ncol = 2, guides = "collect", axes = "collect_x") &
+  theme(legend.position = "bottom")
 ```
 
 **Figure 3**   2016 to 2025 time series of biomass, density, and percent cover of important, ecologically interacting species across different protection zones at Anacapa Island. Points display measurements at each site, while lines are means per protection zone.
 
-Annual site-level PISCO data show that the mean differences among protection zones (Figure 2) persisted throughout the time series. One of the most apparent temporal changes occured from 2020 to 2025, when mean understory brown algal density in the New SMR increased to levels comparable to the Old SMR. Other native taxa showed year to year variation, but no consistent directional trends.
+Annual site-level PISCO data show that the mean differences among protection zones (Figure 2) persisted throughout the time series. One of the most apparent temporal changes occurred from 2020 to 2025, when mean understory brown algal density in the New SMR increased to levels comparable to the Old SMR. Other native taxa showed year to year variation, but no consistent directional trends.
 
 Now lets take a closer look at *S. horneri* percent cover in Figure 4.
 
@@ -232,7 +285,7 @@ year_zone_mean |>
 
 **Figure 4**   Time series of *S. horneri* invasion in protection zones at Anacapa Island. Data are mean percent cover per protection zone per year from 2016 to 2025.
 
-*S. horneri* percent cover decreased from 2016 to 2025, reaching 0 in each of the protection zones at the end of the time period. All zones also reached 0 percent cover in 2018. *S. horneri* percent cover in the Old SMR remained consistantly lower than the other 3 zones, which experienced more variation through the time period. 
+*S. horneri* percent cover decreased from 2016 to 2025, reaching 0 in each of the protection zones at the end of the time period. All zones also reached 0 percent cover in 2018. *S. horneri* percent cover in the Old SMR remained consistently lower than the other 3 zones, which experienced more variation through the time period. 
 
 ## Statistical models
 
@@ -288,7 +341,7 @@ mean(beta_reg_df$den_urchins == 0)
 mean(beta_reg_df$den_understory_brown == 0)
 ```
 
-Both model types treated all observations as independent, even though the same sites were surveyed annually, potentially inflating statistical significance. Sample size was also relatively small, with 3 sites in each of the 4 zones over 10 years, so some true effects may have gone undetected. Environmental and habitat characteristics variables that could have influenced zone differences in *S. horneri* were not included. How values of 0 were treated in the beta and linear regression models may skew estimates for low values. Notably, in the beta regression model 52% of *S. horneri* measurements were 0 and squeezed. These limitations may bias the model outcomes and should be considered during result interpretation. Future analyses should add a site random effect, increase sample size, incorperate temperature as a predictor, and use zero-inflated beta regression to handle the high proportion of 0s.
+Both model types treated all observations as independent, even though the same sites were surveyed annually, potentially inflating statistical significance. Sample size was also relatively small, with 3 sites in each of the 4 zones over 10 years, so some true effects may have gone undetected. Environmental and habitat characteristics variables that could have influenced zone differences in *S. horneri* were not included. How values of 0 were treated in the beta and linear regression models may skew estimates for low values. Notably, in the beta regression model 52% of *S. horneri* measurements were 0 and squeezed. These limitations may bias the model outcomes and should be considered during result interpretation. Future analyses should add a site random effect, increase sample size, incorporate temperature as a predictor, and use zero-inflated beta regression to handle the high proportion of 0s.
 
 ### Model 1: What is the total effect of protection zone on *S. horneri*?
 
@@ -386,7 +439,7 @@ Urchin density, understory brown algal density, and fleshy red algal proportion 
 
 $H_0$ - Urchin density, understory brown algal density, and fleshy red algal proportion are equal between all protection zones.
 
-$H_A$ - There is at lease 1 difference between zones for the density/propotion of these mediator species/taxa.
+$H_A$ - There is at least 1 difference between zones for the density/proportion of these mediator species/taxa.
 
 **In R**
 
@@ -423,7 +476,7 @@ kable(urchin_model_df, digits = 3) |>
 
 **Table 2a**   Model 2 results of protection zone effect on urchin density, including the estimated log, standard error, and P value for each term.
 
-There was a statistically significant difference in urchin density between each protection zone and the Reference. The zones in descending order of urchin denisty are: Reference, SMCA, New SMR, Old SMR. The Reference in 2016 had about `expm1(beta_0)` = 398 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in urchin density between protection zones. Urchin density in each of the zones also incresed by about `expm1(year) * 100` = 4.9% per year from 2016 to 2025. 
+There was a statistically significant difference in urchin density between each protection zone and the Reference. The zones in descending order of urchin density are: Reference, SMCA, New SMR, Old SMR. The Reference in 2016 had about `expm1(beta_0)` = 398 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in urchin density between protection zones. Urchin density in each of the zones also increased by about `expm1(year) * 100` = 4.9% per year from 2016 to 2025. 
 
 ```{r}
 #| code-fold: true
@@ -441,7 +494,7 @@ kable(brown_model_df, digits = 3) |>
 
 **Table 2b**   Model 2 results of protection zone effect on understory brown algal density, including the estimated log, standard error, and P value for each term.
 
-There was a statistically significant difference in understory brown algal density between each protection zone and the Reference. The zones in descending order of brown algal denisty are: Old SMR, SMCA, New SMR, Reference. The Old SMR area in 2016 had about `expm1(beta_0 + beta_2)` = 198.34 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in understory brown algal density between protection zones. For New SMR and Old SMR, change in brown algal density per year was statistically different from the rate of change in the Reference. Brown algal density increased the quickest for New SMR. 
+There was a statistically significant difference in understory brown algal density between each protection zone and the Reference. The zones in descending order of brown algal density are: Old SMR, SMCA, New SMR, Reference. The Old SMR area in 2016 had about `expm1(beta_0 + beta_2)` = 198.34 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in understory brown algal density between protection zones. For New SMR and Old SMR, change in brown algal density per year was statistically different from the rate of change in the Reference. Brown algal density increased the quickest for New SMR. 
 
 ```{r}
 #| code-fold: true
