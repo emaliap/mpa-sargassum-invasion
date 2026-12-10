@@ -168,8 +168,8 @@ year_zone_mean <- all_surveys_long |>
 # Create a summary dataframe with species means per protection zone
 zone_mean <- all_surveys_long |>
   summarize(
-    mean = mean(value),
-    se = sd(value) / sqrt(sum(value)),
+    mean = mean(value, na.rm = TRUE),
+    se = sd(value, na.rm = TRUE) / sqrt(sum(!is.na(value))),
     .by = c(species, protection_zone)
   )
 
