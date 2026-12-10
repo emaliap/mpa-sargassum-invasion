@@ -2,7 +2,7 @@
 
 ## Repository purpose
 
-Contains the script **mpa-sargassum-invasion.qmd** used for the statistical analysis of how different levels of marine management affect the invasion success of *Sargassum horneri* at Anacapa Island.
+Contains the script **blog-post.qmd** used for the statistical analysis of how different levels of marine management affect the invasion success of *Sargassum horneri* at Anacapa Island.
 
 A blog post on the analysis can be found at this [link](https://emaliap.github.io/posts/2026-12-11-mpa-sargassum-invasion-blog/).
 
@@ -12,14 +12,13 @@ A blog post on the analysis can be found at this [link](https://emaliap.github.i
 
  .
     ├── README.md
-    ├── mpa-sargassum-invasion.qmd # Quarto with all code needed for analysis
     ├── _quarto.yml # Tells Quarto to render blog post into docs/
     ├── data/       # Raw input data and metadata (never edited by hand)
     ├── docs/       # Rendered blog post, published with GitHub Pages
     ├── output/     # Cleaned data and other intermediate files
     ├── R/          # R scripts with function definitions
     └── reports/
-        └── blog-post.qmd # Quarto for rendering blogpost
+        └── blog-post.qmd # Quarto for rendering blogpost with analysis
 
 ```
 
@@ -29,7 +28,7 @@ A blog post on the analysis can be found at this [link](https://emaliap.github.i
 
 The datasets used in the analysis were shared directly from UCSB PISCO. These zero populated datasets were filtered by "LOOKEDFOR", meaning that divers consistently searched for a given species for that survey year. Densities of 0 mean that a species was looked for, but no individuals were counted. Missing values (NA) mean that the species was not looked for at a site that year. To download an open source version of the data, go to [DataONE](https://search.dataone.org/view/doi%3A10.6085%2FAA%2FPISCO_kelpforest.1.11). 
 
-Data files used in **mpa-sargassum-invasion.qmd** analysis include:
+Data files used in the analysis include:
 
 1) `PISCO_fish_site_mean_bm_2016-2025.csv` contains site mean biomass of CA sheephead from 2016 - 2025
 2) `PISCO_swath_site_mean_den_2016-2025.csv` contains site mean densities of urchins, CA spiny lobster, and native understory brown algae from 2016 - 2025
