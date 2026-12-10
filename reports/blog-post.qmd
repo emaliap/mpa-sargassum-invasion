@@ -88,6 +88,8 @@ zone_mean <- read_csv("output/zone_mean.csv")
 ```
 
 ```{r}
+#| code-fold: true
+
 # Figure 2 function
 fig2_species <- function(sp, title, measure) {
   zone_mean |>
@@ -108,7 +110,7 @@ fig2_species <- function(sp, title, measure) {
       label = title, # Add the species label
       hjust = -0.1,
       vjust = 1.5,
-      size = 4.5
+      size = 3.5
     ) +
     scale_y_continuous(expand = expansion(mult = c(0.05, 0.2))) +
     scale_fill_manual(
@@ -154,7 +156,14 @@ fig2_spul +
   fig2_sarhor +
   fig2_red +
   fig2_brown +
-  plot_layout(ncol = 2, guides = "collect", axes = "collect_x")
+  plot_layout(
+    ncol = 2,
+    guides = "collect",
+    axes = "collect_x"
+  ) +
+  plot_annotation(
+    title = "Kelp forest species means by protection zone at Anacapa Island"
+  )
 ```
 
 **Figure 2**   Means and standard errors of biomass, density, and percent cover of important, ecologically interacting species across different protection zones at Anacapa Island.
@@ -184,7 +193,7 @@ fig3_species <- function(sp, title, measure) {
       label = title, # Add the species label
       hjust = -0.1,
       vjust = 1.5,
-      size = 4.5
+      size = 3.5
     ) +
     scale_colour_manual(
       values = c(
@@ -232,7 +241,14 @@ fig3_spul +
   fig3_sarhor +
   fig3_red +
   fig3_brown +
-  plot_layout(ncol = 2, guides = "collect", axes = "collect_x") &
+  plot_layout(
+    ncol = 2,
+    guides = "collect",
+    axes = "collect_x"
+  ) +
+  plot_annotation(
+    title = "Kelp forest community trends by protection zone at Anacapa Island (2016–2025)"
+  ) &
   theme(legend.position = "bottom")
 ```
 
@@ -579,11 +595,11 @@ kable(direct_effect_df, digits = 3) |>
 
 After accounting for protection zone and year, urchin density, understory brown algal density, and fleshy red algal percent cover did not significantly affect *S. horneri* proportion. We fail to reject the null hypothesis and conclude that there is not enough evidence to detect a mediator species effect on *S. horneri* proportion.
 
-## Conclusion
+## Discussion
 
 ![Native urchin and algae species (Photo by Steve Lonhart)](natives.jpeg)
 
-Marine management strongly shaped the native benthic community at Anacapa Island, but there was no evidence for an impact of these differences on *S. horneri* invasion success. Protection zones differed significantly in urchin density, understory brown algal density, and fleshy red algal cover, with the Old SMR supporting the most native algae and fewest urchins, and the Reference area resembling an urchin barren. Conversely, *S. horneri* proportion differed little among zones. Urchin grazing and competition with native algae were also not significantly associated with *S. horneri* suppression after accounting for protection zone and year. However, this negative result may reflect the model limitations discussed earlier. Looking more closely at the New SMR, understory brown algal density increased in as *S. horneri* declined, a pattern consistent with competitive suppression that the models may not have been able to detect. Regardless, the increase in native understory brown algae suggests that the native community was able to recover in the New SMR by 2025.
+Marine management strongly shaped the native benthic community at Anacapa Island, but there was no evidence for an impact of these differences on *S. horneri* invasion success. Protection zones differed significantly in urchin density, understory brown algal density, and fleshy red algal cover, with the Old SMR supporting the most native algae and fewest urchins, and the Reference area resembling an urchin barren. Conversely, *S. horneri* proportion differed little among zones. Urchin grazing and competition with native algae were also not significantly associated with *S. horneri* suppression after accounting for protection zone and year. However, this negative result may reflect the model limitations discussed earlier. In the New SMR, understory brown algal density increased as *S. horneri* declined, a pattern consistent with competitive suppression that the models may not have been able to detect. Regardless, the increase in understory brown algae suggests that the native community was able to recover in the New SMR by 2025.
 
 Although this analysis found no evidence for the zone-specific suppression mechanisms discussed in @caselle2017, *S. horneri* declined in all zones, reaching 0 percent cover in 2018 and again in 2025. These synchronous declines across zones suggest environmental drivers, such as ocean temperature or large swells, may have played a role in *S. horneri* suppression. Continued long-term monitoring through organizations like PISCO is essential for understanding how marine management in a changing climate shapes invasion success in California's kelp forests.
 

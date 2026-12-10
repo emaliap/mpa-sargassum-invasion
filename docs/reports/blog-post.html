@@ -264,6 +264,8 @@ env --&gt; |8| sarhor
 </details>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 2 function</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>fig2_species <span class="ot">&lt;-</span> <span class="cf">function</span>(sp, title, measure) {</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  zone_mean <span class="sc">|&gt;</span></span>
@@ -284,7 +286,7 @@ env --&gt; |8| sarhor
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">label =</span> title, <span class="co"># Add the species label</span></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>,</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">vjust =</span> <span class="fl">1.5</span>,</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fl">4.5</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fl">3.5</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.2</span>))) <span class="sc">+</span></span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(</span>
@@ -330,7 +332,15 @@ env --&gt; |8| sarhor
 <span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>  fig2_sarhor <span class="sc">+</span></span>
 <span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>  fig2_red <span class="sc">+</span></span>
 <span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>  fig2_brown <span class="sc">+</span></span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">guides =</span> <span class="st">"collect"</span>, <span class="at">axes =</span> <span class="st">"collect_x"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    <span class="at">ncol =</span> <span class="dv">2</span>,</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>    <span class="at">guides =</span> <span class="st">"collect"</span>,</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>    <span class="at">axes =</span> <span class="st">"collect_x"</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Kelp forest species means by protection zone at Anacapa Island"</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -364,7 +374,7 @@ env --&gt; |8| sarhor
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">label =</span> title, <span class="co"># Add the species label</span></span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>,</span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">vjust =</span> <span class="fl">1.5</span>,</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fl">4.5</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fl">3.5</span></span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
 <span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_colour_manual</span>(</span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">values =</span> <span class="fu">c</span>(</span>
@@ -412,8 +422,15 @@ env --&gt; |8| sarhor
 <span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>  fig3_sarhor <span class="sc">+</span></span>
 <span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>  fig3_red <span class="sc">+</span></span>
 <span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>  fig3_brown <span class="sc">+</span></span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">guides =</span> <span class="st">"collect"</span>, <span class="at">axes =</span> <span class="st">"collect_x"</span>) <span class="sc">&amp;</span></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>    <span class="at">ncol =</span> <span class="dv">2</span>,</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">guides =</span> <span class="st">"collect"</span>,</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    <span class="at">axes =</span> <span class="st">"collect_x"</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Kelp forest community trends by protection zone at Anacapa Island (2016–2025)"</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">&amp;</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1025,15 +1042,15 @@ env --&gt; |8| sarhor
 <p>After accounting for protection zone and year, urchin density, understory brown algal density, and fleshy red algal percent cover did not significantly affect <em>S. horneri</em> proportion. We fail to reject the null hypothesis and conclude that there is not enough evidence to detect a mediator species effect on <em>S. horneri</em> proportion.</p>
 </section>
 </section>
-<section id="conclusion" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="natives.jpeg" class="img-fluid figure-img"></p>
 <figcaption>Native urchin and algae species (Photo by Steve Lonhart)</figcaption>
 </figure>
 </div>
-<p>Marine management strongly shaped the native benthic community at Anacapa Island, but there was no evidence for an impact of these differences on <em>S. horneri</em> invasion success. Protection zones differed significantly in urchin density, understory brown algal density, and fleshy red algal cover, with the Old SMR supporting the most native algae and fewest urchins, and the Reference area resembling an urchin barren. Conversely, <em>S. horneri</em> proportion differed little among zones. Urchin grazing and competition with native algae were also not significantly associated with <em>S. horneri</em> suppression after accounting for protection zone and year. However, this negative result may reflect the model limitations discussed earlier. Looking more closely at the New SMR, understory brown algal density increased in as <em>S. horneri</em> declined, a pattern consistent with competitive suppression that the models may not have been able to detect. Regardless, the increase in native understory brown algae suggests that the native community was able to recover in the New SMR by 2025.</p>
+<p>Marine management strongly shaped the native benthic community at Anacapa Island, but there was no evidence for an impact of these differences on <em>S. horneri</em> invasion success. Protection zones differed significantly in urchin density, understory brown algal density, and fleshy red algal cover, with the Old SMR supporting the most native algae and fewest urchins, and the Reference area resembling an urchin barren. Conversely, <em>S. horneri</em> proportion differed little among zones. Urchin grazing and competition with native algae were also not significantly associated with <em>S. horneri</em> suppression after accounting for protection zone and year. However, this negative result may reflect the model limitations discussed earlier. In the New SMR, understory brown algal density increased as <em>S. horneri</em> declined, a pattern consistent with competitive suppression that the models may not have been able to detect. Regardless, the increase in understory brown algae suggests that the native community was able to recover in the New SMR by 2025.</p>
 <p>Although this analysis found no evidence for the zone-specific suppression mechanisms discussed in <span class="citation" data-cites="caselle2017">Caselle (<a href="#ref-caselle2017" role="doc-biblioref">2017</a>)</span>, <em>S. horneri</em> declined in all zones, reaching 0 percent cover in 2018 and again in 2025. These synchronous declines across zones suggest environmental drivers, such as ocean temperature or large swells, may have played a role in <em>S. horneri</em> suppression. Continued long-term monitoring through organizations like PISCO is essential for understanding how marine management in a changing climate shapes invasion success in California’s kelp forests.</p>
 </section>
 <section id="references" class="level2 unnumbered">
