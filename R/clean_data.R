@@ -169,6 +169,7 @@ year_zone_mean <- all_surveys_long |>
 zone_mean <- all_surveys_long |>
   summarize(
     mean = mean(value),
+    se = sd(value) / sqrt(sum(value)),
     .by = c(species, protection_zone)
   )
 
