@@ -35,7 +35,7 @@ Established in 1999, PISCO is a collaborative longterm monitoring program along 
 
 *S. horneri* and native fleshy red algae percent cover were quantified with a uniform point contact (UPC) method, done at every meter along 30 x 2 m band transects. Native understory brown algae, urchin, and CA spiny lobster densities were quantified on the same 30 x 2 m band transect surveys. CA sheephead were counted and sized on seperate 30 × 2 × 2 m band transects at bottom and midwater depths.
 
-The study region for this analysis is Anacapa Island, one of the Northern Channel Islands in California, where *S. horneri* was first documented in 2009 [@marks2015]. PISCO data were collected from Anacapa Island in four different protection zones: old State Marine Reserve (Old SMR; no-take; established 1978), new State Marine Reserve (New SMR; no-take; established 2003), State Marine Conservation Area (SMCA; commercial and recreational take of CA spiny lobsters and recreational take of pelagic finfish allowed), and reference area (open to fishing). Annual surveys were conducted at three sites within each protection zone. This analysis extends the time series analyzed by @caselle2017 with data from 2016 to 2025. 
+The study region for this analysis is Anacapa Island, one of the Northern Channel Islands in California, where *S. horneri* was first documented in 2009 [@marks2015]. PISCO data were collected from Anacapa Island in 4 different protection zones: old State Marine Reserve (Old SMR; no-take; established 1978), new State Marine Reserve (New SMR; no-take; established 2003), State Marine Conservation Area (SMCA; commercial and recreational take of CA spiny lobsters and recreational take of pelagic finfish allowed), and reference area (open to fishing). Annual surveys were conducted at 3 sites within each protection zone. This analysis extends the time series analyzed by @caselle2017 with data from 2016 to 2025. 
 
 ![Map of study area in the Channel Islands (@caselle2017)](map.jpeg)
 
@@ -68,7 +68,7 @@ env --> |8| sarhor
 (7) Native fleshy red algae percent cover affects S. horneri percent cover through competition
 (8) Environmental & habitat characteristics may affect all species densities and percent cover 
 
-The variables from the DAG that are included in the PISCO data are protection zone, CA sheephead biomass and CA spiny lobster density, urchin density, native understory brown algae density, native fleshy red algae percent cover, and *S. horneri* percent cover. Environmental and habitat characteristics are not included in the data and will be excluded from the model because it is a confounding variable. Excluding environmental and habitat characteristics may bias the results if a significant environmental or habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak).
+The variables from the DAG that are included in the PISCO data are protection zone, CA sheephead biomass and CA spiny lobster density, urchin density, understory brown algae density, fleshy red algae percent cover, and *S. horneri* percent cover. Environmental and habitat characteristics are not included in the data and will be excluded from the model because it is a confounding variable. Excluding environmental and habitat characteristics may bias the results if a significant environmental or habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak).
 
 ## Preliminary data visualization
 ```{r}
@@ -120,7 +120,7 @@ zone_mean |>
 
 **Figure 2**   Means and standard errors of biomass, density, and percent cover of important, ecologically interacting species across different protection zones at Anacapa Island.
 
-The reference area appears to be an urchin barren, with few urchin predators, high mean urchin density, and almost no native understory brown or fleshy red algae. The old SMR clearly shows the opposite pattern, with mean urchin density close to zero and more native algae, demonstrating stronger top-down control from protected urchin predators. Even thought the newer SMR also has a mean urchin density close to zero, there are more moderate levels of native algae and urchin predators, suggesting that ecosystem recovery takes time. The amount of urchins and native algae inside of the SMCA sits between the SMRs and the reference area. However, the SMCA has the highest mean biomass of CA sheephead and lowest density of CA spiny lobster, suggesting that CA Sheephead are controling the urchins within the SMCA.
+The reference area appears to be an urchin barren, with few urchin predators, high mean urchin density, and almost no understory brown or fleshy red algae. The old SMR clearly shows the opposite pattern, with mean urchin density close to 0 and more native algae, demonstrating stronger top-down control from protected urchin predators. Even thought the newer SMR also has a mean urchin density close to 0, there are more moderate levels of native algae and urchin predators, suggesting that ecosystem recovery takes time. The amount of urchins and native algae inside of the SMCA sits between the SMRs and the reference area. However, the SMCA has the highest mean biomass of CA sheephead and lowest density of CA spiny lobster, suggesting that CA Sheephead are controling the urchins within the SMCA.
 
 Mean *S. horneri* percent cover is highest within the New SMR, lowest within the Old SMR, and moderate within the reference area and SMCA.  
 
@@ -182,7 +182,7 @@ all_surveys_long |>
 
 **Figure 3**   2016 to 2025 time series of biomass, density, and percent cover of important, ecologically interacting species across different protection zones at Anacapa Island. Points display actual measurements at each site, while lines are the means per protection zone.
 
-Annual site-level PISCO data (Figure 3) show that the differences among protection zones in Figure 2 persisted throughout the time series. The largest temporal change was in mean native understory brown algal density in the new SMR and SMCA, which increased rose to levels comparable to the Old SMR by 2025. Other native taxa showed year to year variation, but no consistent directional trends.
+Annual site-level PISCO data (Figure 3) show that the differences among protection zones in Figure 2 persisted throughout the time series. The largest temporal change was in mean understory brown algal density in the new SMR and SMCA, which increased rose to levels comparable to the Old SMR by 2025. Other native taxa showed year to year variation, but no consistent directional trends.
 
 Now lets take a closer look at *S. horneri* percent cover in Figure 4.
 
@@ -228,9 +228,13 @@ year_zone_mean |>
 
 **Figure 4**   Time series of *S. horneri* invasion in protection zones at Anacapa Island. Data are mean percent cover per protection zone per year from 2016 to 2025.
 
-*S. horneri* percent cover appears to decrease from 2016 to 2025, reaching zero in each of the protection zones at the end of the time period. All zones also reach zero percent cover in 2018. *S. horneri* percent cover in the old SMR remains consistantly lower than the other three zones, which experience more variation over the time period. 
+*S. horneri* percent cover appears to decrease from 2016 to 2025, reaching 0 in each of the protection zones at the end of the time period. All zones also reach 0 percent cover in 2018. *S. horneri* percent cover in the old SMR remains consistantly lower than the other 3 zones, which experience more variation over the time period. 
 
 ## Statistical models
+
+**Beta regression** models were used when the response variable data were percent covers. Percent cover of *S. horneri* and fleshy red algae were transformed into continuous proportions, bound by 0 and 1. Beta regression does not handle true 0s and 1s, so the proportions were squeezed.
+
+**Linear regression** models were selected when the response variable data were densities. Density data of urchins and understory brown algae were added to 1 and then log transformed because they are right skewed and contain 0s.
 
 ```{r} 
 #| code-fold: true
@@ -264,34 +268,24 @@ beta_reg_df <- all_surveys_wide |>
 **Model equation**
 
 $$
-\begin{aligned}
-\text{\textit{S. horneri} proportion} &\sim \text{Beta}(\mu, \phi) \\
-\end{aligned}
+\text{\textit{S. horneri} proportion} \sim \text{Beta}(\mu, \phi) \\
+\text{logit}(\mu) = \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA} + \beta_4 \text{Year} + \beta_5 \text{Year} \times \text{New SMR} + \beta_6 \text{Year} \times \text{Old SMR} + \beta_7 \text{Year} \times \text{SMCA}
 $$
-$$
-\begin{aligned}
-\text{logit}(\mu) &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA}
-\end{aligned}
-$$
-ADD YEAR AS AN INTERACTING PREDICTOR!
+
 The reference level for the equation above is the reference area (i.e., open to fishing).
-
-**Model selection**
-
-A beta regression model was selected to look at the effects of protection zone on *S. horneri* invasion because *S. horneri* percent cover is INSERT REQUIREMENTS FOR BETA REGRESSION RESPONSE VARIABLE.
 
 **Predictor variables** 
 
-Protection zone is a categorical predictor and year is a continuous predictor. Year interacts with protection zone because *S. horneri's* change in percent cover over time (Figure 3) differs between the protection zones.
+Protection zone is a categorical predictor and year is a continuous predictor. Year interacts with protection zone because change in *S. horneri*  percent cover over time (Figure 3) differs between the protection zones.
 
 **Response variable** 
 
-Proportion of *S. horneri* is the response variable, bound between 0 and 1, and was calculated from percent cover.
+*S. horneri* proportion is the response variable, bound between 0 and 1, and was calculated from percent cover.
 
 **Hypotheses**
 
 H0 - *S. horneri* proportion is equal between all protection zones.
-HA - There is a statistically significant difference in *S. horneri* proportion for at least one protection zone.
+HA - There is a statistically significant difference in *S. horneri* proportion for at least 1 protection zone.
 
 ```{r}
 # Model 1: What is the total effect of protection zone on S. horneri?
@@ -327,33 +321,33 @@ The expected proportion of *S. horneri* in the reference area is `exp(beta_0) / 
 
 $$
 \begin{aligned}
-\text{\textit{S. horneri} proportion} &\sim \text{Beta}(\mu, \phi) \\
+\text{(a) } \varepsilon &\sim \text{Normal}(0, \sigma) \\
+\text{(b) } \varepsilon &\sim \text{Normal}(0, \sigma) \\
+\text{(c) Red algal proportion} &\sim \text{Beta}(\mu, \phi) \\
 \end{aligned}
 $$
 $$
 \begin{aligned}
-\text{logit}(\mu) &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA}
+\text{(a) log(Urchin density + 1)} &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA} + \beta_4 \text{Year} + \varepsilon \\
+\text{(b) log(Brown algal density + 1)} &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA} + \beta_4 \text{Year} + \beta_5 \text{Year} \times \text{New SMR} + \beta_6 \text{Year} \times \text{Old SMR} + \beta_7 \text{Year} \times \text{SMCA} + \varepsilon \\
+\text{(c) logit}(\mu) &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA} + \beta_4 \text{Year} + \beta_5 \text{Year} \times \text{New SMR} + \beta_6 \text{Year} \times \text{Old SMR} + \beta_7 \text{Year} \times \text{SMCA}
 \end{aligned}
 $$
-ADD YEAR AS AN INTERACTING PREDICTOR!
+
 The reference level for the equation above is the reference area (i.e., open to fishing).
-
-**Model selection**
-
-Linear regression models were selected for the urchin density and native understory brown algae density models because INSERT EXPLANATION. A beta regression model was used for the native understory red algae model because INSERT EXPLANATION.
 
 **Predictor variables** 
 
-Protection zone is a categorical predictor and year is a continuous predictor. Year interacts with protection zone in the native understory brown and fleshy red algae models because their temporal change (Figure 2) differs between the protection zones. Year does not interact with protection zone in the urchin model because change in their density is similar for each protection zones (i.e., parallel slopes in Figure 2)
+Protection zone is a categorical predictor and year is a continuous predictor. Year interacts with protection zone in the understory brown and fleshy red algae models because their temporal change (Figure 2) differs between the protection zones. Year does not interact with protection zone in the urchin model because change in their density is similar for each protection zones (i.e., parallel slopes in Figure 2)
 
 **Response variable** 
 
-Urchin density, native understory brown algae density, and understory red proportion were each a response variable. The proportion of red algae was calculated from the percent cover data. `log1p()` takes the natural log of the density data and adds one because the densities are right skewed and contain zeros.  
+Urchin density, understory brown algae density, and understory red proportion were each a response variable.  
 
 **Hypotheses**
 
 H0 - The density or proportion of the mediator species or taxa is equal between all protection zones.
-HA - There is a statistically significant difference in the density or proportion of the mediator species or taxa for at least one protection zone.
+HA - There is a statistically significant difference in the density or proportion of the mediator species or taxa for at least 1 protection zone.
 
 ```{r}
 # Model 2: Does protection zone affect each mediator species?
@@ -405,9 +399,9 @@ kable(brown_model_df, digits = 3) |>
   kable_styling(bootstrap_options = "striped")
 ```
 
-**Table 2b**   Model 2 results of protection zone effect on native understory brown algal density, including the estimated log, standard error, and P value for each term.
+**Table 2b**   Model 2 results of protection zone effect on understory brown algal density, including the estimated log, standard error, and P value for each term.
 
-There is a statistically significant difference in native understory brown algal density between each protection zone and the reference area. The zones in descending order of brown algal denisty are: Old SMR, SMCA, New SMR, Reference. The Old SMR area in 2016 had about `expm1(beta_0 + beta_2)` = 198.34 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in native understory brown algal density between protection zones. Change in brown algal density per year is statistically different from the rate of change in the Reference for New SMR and Old SMR. Brown algae density increased the quickest for New SMR. 
+There is a statistically significant difference in understory brown algal density between each protection zone and the reference area. The zones in descending order of brown algal denisty are: Old SMR, SMCA, New SMR, Reference. The Old SMR area in 2016 had about `expm1(beta_0 + beta_2)` = 198.34 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in understory brown algal density between protection zones. Change in brown algal density per year is statistically different from the rate of change in the Reference for New SMR and Old SMR. Brown algae density increased the quickest for New SMR. 
 
 ```{r}
 #| code-fold: true
@@ -423,34 +417,24 @@ kable(red_model_df, digits = 3) |>
   kable_styling(bootstrap_options = "striped")
 ```
 
-**Table 2c**   Model 2 results of protection zone effect on native fleshy red algal proportion, including the estimated logit, standard error, and P value for each term.
+**Table 2c**   Model 2 results of protection zone effect on fleshy red algal proportion, including the estimated logit, standard error, and P value for each term.
 
-There is a statistically significant difference in native fleshy red algal proportion between each protection zone and the reference area. The zones in descending order of red algal proportion are: Old SMR, New SMR, SMCA, Reference. The Old SMR area in 2016 had a red algael proportion of `exp(beta_0 + beta_2) / (1 + exp(beta_0 + beta_2))` = 0.23. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in native fleshy red algal proportion between protection zones. Change in red algal proportion per year is statistically different from the rate of change in the Reference for New SMR and Old SMR. 
+There is a statistically significant difference in fleshy red algal proportion between each protection zone and the reference area. The zones in descending order of red algal proportion are: Old SMR, New SMR, SMCA, Reference. The Old SMR area in 2016 had a red algael proportion of `exp(beta_0 + beta_2) / (1 + exp(beta_0 + beta_2))` = 0.23. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in fleshy red algal proportion between protection zones. Change in red algal proportion per year is statistically different from the rate of change in the Reference for New SMR and Old SMR. 
 
 ### Model 3: Do the mediator species affect S. horneri when protection zone is accounted for?
 
 **Model equation**
 
 $$
-\begin{aligned}
-\text{\textit{S. horneri} proportion} &\sim \text{Beta}(\mu, \phi) \\
-\end{aligned}
+\text{\textit{S. horneri} proportion} \sim \text{Beta}(\mu, \phi) \\
+\text{logit}(\mu) = \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA} + \beta_4 \text{Year} + \beta_5 \text{Urchin density} + \beta_6 \text{Brown algal density} + \beta_7 \text{Red algal proportion} + \beta_8 \text{Year} \times \text{New SMR} + \beta_9 \text{Year} \times \text{Old SMR} + \beta_10 \text{Year} \times \text{SMCA}
 $$
-$$
-\begin{aligned}
-\text{logit}(\mu) &= \beta_0 + \beta_1 \text{New SMR} + \beta_2 \text{Old SMR} + \beta_3 \text{SMCA}
-\end{aligned}
-$$
-ADD YEAR AS AN INTERACTING PREDICTOR!
+
 The reference level for the equation above is the reference area (i.e., open to fishing).
-
-**Model selection**
-
-A beta regression model was selected to look at the effects of the mediator species on *S. horneri* invasion because *S. horneri* percent cover is INSERT REQUIREMENTS FOR BETA REGRESSION RESPONSE VARIABLE.
 
 **Predictor variables** 
 
-Protection zone is a categorical predictor and year is a continuous predictor. Year interacts with protection zone because *S. horneri's* change in percent cover over time (Figure ___) differs between the protection zones. Native fleshy red algae percent cover, native understory brown algae density, urchin density are continuous predictor variables. 
+Protection zone is a categorical predictor and year is a continuous predictor. Year interacts with protection zone because change in *S. horneri* percent cover over time (Figure 2) differs between the protection zones. Fleshy red algae percent cover, understory brown algae density, and urchin density are continuous predictor variables. 
 
 **Response variable** 
 
@@ -459,7 +443,7 @@ Proportion of *S. horneri* is the response variable, bound between 0 and 1, and 
 **Hypotheses**
 
 H0 - *S. horneri* proportion is ____.
-HA - There is a statistically significant difference in *S. horneri* proportion for at least one ____.
+HA - There is a statistically significant difference in *S. horneri* proportion for at least 1 ____.
 
 ```{r}
 # Model 3: Do the mediator species affect S. horneri, when protection zone is accounted for?
@@ -509,7 +493,7 @@ mean(beta_reg_df$prop_sarhor == 0)
 mean(beta_reg_df$prop_erectred == 0)
 ```
 
-52% of *S. horneri* measurements and 3% of native fleshy red algae were 0 and squeezed for this model. This may bias the results and should be noted.
+52% of *S. horneri* measurements and 3% of fleshy red algae were 0 and squeezed for this model. This may bias the results and should be noted.
 
 ## References
 
