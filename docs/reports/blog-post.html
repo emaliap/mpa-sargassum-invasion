@@ -183,7 +183,7 @@ window.Quarto = {
 </div>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Invasions by non-native species negatively alter the structure and function of marine ecosystems and are predicted to increase with climate change <span class="citation" data-cites="stachowicz2002">(<a href="#ref-stachowicz2002" role="doc-biblioref">Stachowicz 2002</a>)</span>. The non-native Asian brown alga, <em>Sargassum horneri</em> (“devil weed”), has invaded Southern California rocky reef habitats since its introduction in 2003. California’s extensive Marine Protected Area (MPA) network provides a unique oportunity to study the cascading effects of different marine management strategies on invasion <span class="citation" data-cites="caselle2017">(<a href="#ref-caselle2017" role="doc-biblioref">Caselle 2017</a>)</span>.</p>
+<p>Invasions by non-native species negatively alter the structure and function of marine ecosystems and are predicted to increase with climate change <span class="citation" data-cites="stachowicz2002">(<a href="#ref-stachowicz2002" role="doc-biblioref">Stachowicz 2002</a>)</span>. The non-native Asian brown alga, <em>Sargassum horneri</em> (“devil weed”), has invaded Southern California rocky reef habitats since its introduction in 2003. California’s extensive Marine Protected Area (MPA) network provides a unique opportunity to study the cascading effects of different marine management strategies on invasion <span class="citation" data-cites="caselle2017">(<a href="#ref-caselle2017" role="doc-biblioref">Caselle 2017</a>)</span>.</p>
 <p>In the 2017 study “Marine Management Affects the Invasion Success of a Non-Native Species in a Temperate Reef System in California, USA.”, Caselle et al.&nbsp;found that the biological mechanisms leading to <em>S. horneri</em> resistance varied with MPA age and protection level. In an old MPA, competition with abundant native algae suppressed <em>S. horneri</em>. In a fished urchin barren, herbivory by urchins suppressed <em>S. horneri</em>. In a recently established MPA, neither competitive pressure nor grazing pressure were strong enough to suppress <em>S. horneri</em>.</p>
 <p>Building off of the <span class="citation" data-cites="caselle2017">Caselle (<a href="#ref-caselle2017" role="doc-biblioref">2017</a>)</span> study, my analysis examines how the community within the new MPA developed. Did <em>S. horneri</em> hinder the ability of the benthic community to develop into a healthy state? Or were native species eventually able to suppress <em>S. horneri</em>?</p>
 <p><strong>Research question:</strong> How do different levels of marine management affect the invasion success of <em>Sargassum horneri</em> at Anacapa Island?</p>
@@ -197,8 +197,8 @@ window.Quarto = {
 <section id="about-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-data">About the data</h2>
 <p>My statistical analyses used data from kelp forest community surveys done by the Partnership for Interdisciplinary Studies of Coastal Oceans (PISCO) <span class="citation" data-cites="carr2026">(<a href="#ref-carr2026" role="doc-biblioref">Carr 2026</a>)</span>.</p>
-<p>Established in 1999, PISCO is a collaborative longterm monitoring program along the West Coast of the United States. Kelp forest monitoring data is collected with SCUBA diver surveys on the density and abundance of macroalgae, invertebrates, and fishes. These data inform important ocean management and policy decisions, such as MPA design.</p>
-<p><em>S. horneri</em> and native fleshy red algae percent cover were quantified with a uniform point contact (UPC) method, done at every meter along 30 x 2 m band transects. Native understory brown algae, urchin, and CA spiny lobster densities were quantified on the same 30 x 2 m band transect surveys. CA sheephead were counted and sized on seperate 30 × 2 × 2 m band transects at bottom and midwater depths.</p>
+<p>Established in 1999, PISCO is a collaborative long-term monitoring program along the West Coast of the United States. Kelp forest monitoring data is collected with SCUBA diver surveys on the density and abundance of macroalgae, invertebrates, and fishes. These data inform important ocean management and policy decisions, such as MPA design.</p>
+<p><em>S. horneri</em> and native fleshy red algae percent cover were quantified with a uniform point contact (UPC) method, done at every meter along 30 x 2 m band transects. Native understory brown algae, urchin, and CA spiny lobster densities were quantified on the same 30 x 2 m band transect surveys. CA sheephead were counted and sized on separate 30 × 2 × 2 m band transects at bottom and midwater depths.</p>
 <p>The study region for this analysis is Anacapa Island, one of the Northern Channel Islands in California, where <em>S. horneri</em> was first documented in 2009 <span class="citation" data-cites="marks2015">(<a href="#ref-marks2015" role="doc-biblioref">Marks 2015</a>)</span>. PISCO data were collected from Anacapa Island in 4 different protection zones: old State Marine Reserve (Old SMR; no-take; established 1978), new State Marine Reserve (New SMR; no-take; established 2003), State Marine Conservation Area (SMCA; commercial and recreational take of CA spiny lobsters and recreational take of pelagic finfish allowed), and Reference area (open to fishing). Annual surveys were conducted at 3 sites within each protection zone. This analysis extends the time series analyzed by <span class="citation" data-cites="caselle2017">Caselle (<a href="#ref-caselle2017" role="doc-biblioref">2017</a>)</span> with data from 2016 to 2025.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -244,7 +244,7 @@ env --&gt; |8| sarhor
 <li>Native fleshy red algal percent cover affects <em>S. horneri</em> percent cover through competition</li>
 <li>Environmental &amp; habitat characteristics may affect all species densities and percent cover</li>
 </ol>
-<p>Variables from the DAG that are included in the PISCO data are protection zone, CA sheephead biomass and CA spiny lobster density, urchin density, understory brown algal density, fleshy red algal percent cover, and <em>S. horneri</em> percent cover. Environmental and habitat characteristics are not measured in the data and will not be included in the model because they are confounding variable. Excluding environmental and habitat characteristics may bias the results if a significant environmental or habitat changes went undetected during the study period (e.g., A large die off of urchins from a disease outbreak).</p>
+<p>Variables from the DAG that are included in the PISCO data are protection zone, CA sheephead biomass and CA spiny lobster density, urchin density, understory brown algal density, fleshy red algal percent cover, and <em>S. horneri</em> percent cover. Environmental and habitat characteristics are not measured in the data and will not be included in the model because they are confounding variables. Excluding environmental and habitat characteristics may bias the results if significant environmental or habitat changes went undetected during the study period (e.g., a large die off of urchins from a disease outbreak).</p>
 </section>
 <section id="preliminary-data-visualization" class="level2">
 <h2 class="anchored" data-anchor-id="preliminary-data-visualization">Preliminary data visualization</h2>
@@ -255,48 +255,82 @@ env --&gt; |8| sarhor
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(betareg)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>all_surveys_long <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/all_surveys_long.csv"</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>all_surveys_wide <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/all_surveys_wide.csv"</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>year_zone_mean <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/year_zone_mean.csv"</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>zone_mean <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/zone_mean.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>all_surveys_long <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/all_surveys_long.csv"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>all_surveys_wide <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/all_surveys_wide.csv"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>year_zone_mean <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/year_zone_mean.csv"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>zone_mean <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/zone_mean.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 2:</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>zone_mean <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> protection_zone,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> mean,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">fill =</span> protection_zone</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge2"</span>) <span class="sc">+</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> mean <span class="sc">-</span> se, <span class="at">ymax =</span> mean <span class="sc">+</span> se), <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"New SMR"</span> <span class="ot">=</span> <span class="st">"#56B4E9"</span>,</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Old SMR"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>,</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Reference"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>,</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>      <span class="st">"SMCA"</span> <span class="ot">=</span> <span class="st">"#E69F00"</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">""</span>,</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">""</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.background =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove grey space</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove lines</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove lines</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span> <span class="co"># Remove legend</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>species, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 2 function</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>fig2_species <span class="ot">&lt;-</span> <span class="cf">function</span>(sp, title, measure) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  zone_mean <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(species <span class="sc">==</span> sp) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> protection_zone,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> mean,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">fill =</span> protection_zone</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge2"</span>) <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> mean <span class="sc">-</span> se, <span class="at">ymax =</span> mean <span class="sc">+</span> se), <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annotate</span>(</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"text"</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="sc">-</span><span class="cn">Inf</span>,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> <span class="cn">Inf</span>,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">label =</span> title, <span class="co"># Add the species label</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">vjust =</span> <span class="fl">1.5</span>,</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fl">4.5</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.2</span>))) <span class="sc">+</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>      <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"New SMR"</span> <span class="ot">=</span> <span class="st">"#56B4E9"</span>,</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Old SMR"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>,</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Reference"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="st">"SMCA"</span> <span class="ot">=</span> <span class="st">"#E69F00"</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> measure</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.background =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove grey space</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove lines</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove lines</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>      <span class="at">legend.position =</span> <span class="st">"none"</span> <span class="co"># Remove legend</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>fig2_spul <span class="ot">&lt;-</span> <span class="fu">fig2_species</span>(<span class="st">"bm_spul"</span>, <span class="st">"CA sheephead"</span>, <span class="st">"Biomass (kg/tx)"</span>)</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>fig2_panint <span class="ot">&lt;-</span> <span class="fu">fig2_species</span>(<span class="st">"den_panint"</span>, <span class="st">"CA spiny lobster"</span>, <span class="st">"Density (n/tx)"</span>)</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>fig2_urchins <span class="ot">&lt;-</span> <span class="fu">fig2_species</span>(<span class="st">"den_urchins"</span>, <span class="st">"Urchins"</span>, <span class="st">"Density (n/tx)"</span>)</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>fig2_sarhor <span class="ot">&lt;-</span> <span class="fu">fig2_species</span>(</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>  <span class="st">"cover_sarhor"</span>,</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Sargassum horneri"</span>,</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Percent cover"</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>fig2_red <span class="ot">&lt;-</span> <span class="fu">fig2_species</span>(<span class="st">"cover_erectred"</span>, <span class="st">"Fleshy red algae"</span>, <span class="st">"Percent cover"</span>)</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>fig2_brown <span class="ot">&lt;-</span> <span class="fu">fig2_species</span>(</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  <span class="st">"den_understory_brown"</span>,</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Understory brown algae"</span>,</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Density (n/tx)"</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 2:</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>fig2_spul <span class="sc">+</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>  fig2_panint <span class="sc">+</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>  fig2_urchins <span class="sc">+</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>  fig2_sarhor <span class="sc">+</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>  fig2_red <span class="sc">+</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>  fig2_brown <span class="sc">+</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">guides =</span> <span class="st">"collect"</span>, <span class="at">axes =</span> <span class="st">"collect_x"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -310,58 +344,76 @@ env --&gt; |8| sarhor
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create variable with names for facet wrap figures</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>facet_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">bm_spul =</span> <span class="st">"CA sheephead biomass (kg/tx)"</span>,</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">cover_erectred =</span> <span class="st">"Fleshy red algal percent cover"</span>,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">cover_sarhor =</span> <span class="st">"Sargassum horneri percent cover"</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">den_panint =</span> <span class="st">"CA spiny lobster density (n/tx)"</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">den_understory_brown =</span> <span class="st">"Understory brown algal density (n/tx)"</span>,</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">den_urchins =</span> <span class="st">"Urchin density (n/tx)"</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 3:</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>all_surveys_long <span class="sc">|&gt;</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> survey_year,</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> value,</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> protection_zone</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"line"</span>, <span class="at">linewidth =</span> <span class="fl">0.7</span>) <span class="sc">+</span> <span class="co"># Add a line for the mean of each zone per year</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>      <span class="st">"New SMR"</span> <span class="ot">=</span> <span class="st">"#56B4E9"</span>,</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Old SMR"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>,</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Reference"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>,</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>      <span class="st">"SMCA"</span> <span class="ot">=</span> <span class="st">"#E69F00"</span></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2016</span><span class="sc">:</span><span class="dv">2025</span>) <span class="sc">+</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">""</span>,</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year"</span>,</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">""</span>,</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Protection zone"</span></span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.background =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove grey space</span></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove lines</span></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove lines</span></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">strip.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">color =</span> <span class="cn">NA</span>), <span class="co"># Remove facet background</span></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"black"</span>, <span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">11</span>), <span class="co"># Change facet label text</span></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>), <span class="co"># Bold legend text</span></span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>) <span class="co"># Angle years</span></span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    <span class="sc">~</span>species,</span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">ncol =</span> <span class="dv">2</span>,</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">labeller =</span> <span class="fu">as_labeller</span>(facet_labels)</span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 3 function</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fig3_species <span class="ot">&lt;-</span> <span class="cf">function</span>(sp, title, measure) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  all_surveys_long <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(species <span class="sc">==</span> sp) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> survey_year,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> value,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> protection_zone</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"line"</span>, <span class="at">linewidth =</span> <span class="fl">0.7</span>) <span class="sc">+</span> <span class="co"># Add a line for the mean of each zone per year</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annotate</span>(</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"text"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="sc">-</span><span class="cn">Inf</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> <span class="cn">Inf</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">label =</span> title, <span class="co"># Add the species label</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">vjust =</span> <span class="fl">1.5</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fl">4.5</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_colour_manual</span>(</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">"New SMR"</span> <span class="ot">=</span> <span class="st">"#56B4E9"</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Old SMR"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>,</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Reference"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">"SMCA"</span> <span class="ot">=</span> <span class="st">"#E69F00"</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2016</span><span class="sc">:</span><span class="dv">2025</span>) <span class="sc">+</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.2</span>))) <span class="sc">+</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> measure,</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> <span class="st">"Protection zone"</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.background =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove grey space</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove lines</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(), <span class="co"># Remove lines</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>), <span class="co"># Angle years</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>fig3_spul <span class="ot">&lt;-</span> <span class="fu">fig3_species</span>(<span class="st">"bm_spul"</span>, <span class="st">"CA sheephead"</span>, <span class="st">"Biomass (kg/tx)"</span>)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>fig3_panint <span class="ot">&lt;-</span> <span class="fu">fig3_species</span>(<span class="st">"den_panint"</span>, <span class="st">"CA spiny lobster"</span>, <span class="st">"Density (n/tx)"</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>fig3_urchins <span class="ot">&lt;-</span> <span class="fu">fig3_species</span>(<span class="st">"den_urchins"</span>, <span class="st">"Urchins"</span>, <span class="st">"Density (n/tx)"</span>)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>fig3_sarhor <span class="ot">&lt;-</span> <span class="fu">fig3_species</span>(</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>  <span class="st">"cover_sarhor"</span>,</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Sargassum horneri"</span>,</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Percent cover"</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>fig3_red <span class="ot">&lt;-</span> <span class="fu">fig3_species</span>(<span class="st">"cover_erectred"</span>, <span class="st">"Fleshy red algae"</span>, <span class="st">"Percent cover"</span>)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>fig3_brown <span class="ot">&lt;-</span> <span class="fu">fig3_species</span>(</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>  <span class="st">"den_understory_brown"</span>,</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Understory brown algae"</span>,</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Density (n/tx)"</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 3:</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>fig3_spul <span class="sc">+</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>  fig3_panint <span class="sc">+</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>  fig3_urchins <span class="sc">+</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>  fig3_sarhor <span class="sc">+</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>  fig3_red <span class="sc">+</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>  fig3_brown <span class="sc">+</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">guides =</span> <span class="st">"collect"</span>, <span class="at">axes =</span> <span class="st">"collect_x"</span>) <span class="sc">&amp;</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -372,7 +424,7 @@ env --&gt; |8| sarhor
 </div>
 </div>
 <p><strong>Figure 3</strong> 2016 to 2025 time series of biomass, density, and percent cover of important, ecologically interacting species across different protection zones at Anacapa Island. Points display measurements at each site, while lines are means per protection zone.</p>
-<p>Annual site-level PISCO data show that the mean differences among protection zones (Figure 2) persisted throughout the time series. One of the most apparent temporal changes occured from 2020 to 2025, when mean understory brown algal density in the New SMR increased to levels comparable to the Old SMR. Other native taxa showed year to year variation, but no consistent directional trends.</p>
+<p>Annual site-level PISCO data show that the mean differences among protection zones (Figure 2) persisted throughout the time series. One of the most apparent temporal changes occurred from 2020 to 2025, when mean understory brown algal density in the New SMR increased to levels comparable to the Old SMR. Other native taxa showed year to year variation, but no consistent directional trends.</p>
 <p>Now lets take a closer look at <em>S. horneri</em> percent cover in Figure 4.</p>
 <div class="cell">
 <details class="code-fold">
@@ -423,7 +475,7 @@ env --&gt; |8| sarhor
 </div>
 </div>
 <p><strong>Figure 4</strong> Time series of <em>S. horneri</em> invasion in protection zones at Anacapa Island. Data are mean percent cover per protection zone per year from 2016 to 2025.</p>
-<p><em>S. horneri</em> percent cover decreased from 2016 to 2025, reaching 0 in each of the protection zones at the end of the time period. All zones also reached 0 percent cover in 2018. <em>S. horneri</em> percent cover in the Old SMR remained consistantly lower than the other 3 zones, which experienced more variation through the time period.</p>
+<p><em>S. horneri</em> percent cover decreased from 2016 to 2025, reaching 0 in each of the protection zones at the end of the time period. All zones also reached 0 percent cover in 2018. <em>S. horneri</em> percent cover in the Old SMR remained consistently lower than the other 3 zones, which experienced more variation through the time period.</p>
 </section>
 <section id="statistical-models" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-models">Statistical models</h2>
@@ -474,7 +526,7 @@ env --&gt; |8| sarhor
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(beta_reg_df<span class="sc">$</span>den_understory_brown <span class="sc">==</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Both model types treated all observations as independent, even though the same sites were surveyed annually, potentially inflating statistical significance. Sample size was also relatively small, with 3 sites in each of the 4 zones over 10 years, so some true effects may have gone undetected. Environmental and habitat characteristics variables that could have influenced zone differences in <em>S. horneri</em> were not included. How values of 0 were treated in the beta and linear regression models may skew estimates for low values. Notably, in the beta regression model 52% of <em>S. horneri</em> measurements were 0 and squeezed. These limitations may bias the model outcomes and should be considered during result interpretation. Future analyses should add a site random effect, increase sample size, incorperate temperature as a predictor, and use zero-inflated beta regression to handle the high proportion of 0s.</p>
+<p>Both model types treated all observations as independent, even though the same sites were surveyed annually, potentially inflating statistical significance. Sample size was also relatively small, with 3 sites in each of the 4 zones over 10 years, so some true effects may have gone undetected. Environmental and habitat characteristics variables that could have influenced zone differences in <em>S. horneri</em> were not included. How values of 0 were treated in the beta and linear regression models may skew estimates for low values. Notably, in the beta regression model 52% of <em>S. horneri</em> measurements were 0 and squeezed. These limitations may bias the model outcomes and should be considered during result interpretation. Future analyses should add a site random effect, increase sample size, incorporate temperature as a predictor, and use zero-inflated beta regression to handle the high proportion of 0s.</p>
 <section id="model-1-what-is-the-total-effect-of-protection-zone-on-s.-horneri" class="level3">
 <h3 class="anchored" data-anchor-id="model-1-what-is-the-total-effect-of-protection-zone-on-s.-horneri">Model 1: What is the total effect of protection zone on <em>S. horneri</em>?</h3>
 <p><strong>Model equation</strong></p>
@@ -608,7 +660,7 @@ env --&gt; |8| sarhor
 <p>Urchin density, understory brown algal density, and fleshy red algal proportion were each a response variable.</p>
 <p><strong>Hypotheses</strong></p>
 <p><span class="math inline">\(H_0\)</span> - Urchin density, understory brown algal density, and fleshy red algal proportion are equal between all protection zones.</p>
-<p><span class="math inline">\(H_A\)</span> - There is at lease 1 difference between zones for the density/propotion of these mediator species/taxa.</p>
+<p><span class="math inline">\(H_A\)</span> - There is at least 1 difference between zones for the density/proportion of these mediator species/taxa.</p>
 <p><strong>In R</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>urchin_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
@@ -684,7 +736,7 @@ env --&gt; |8| sarhor
 </div>
 </div>
 <p><strong>Table 2a</strong> Model 2 results of protection zone effect on urchin density, including the estimated log, standard error, and P value for each term.</p>
-<p>There was a statistically significant difference in urchin density between each protection zone and the Reference. The zones in descending order of urchin denisty are: Reference, SMCA, New SMR, Old SMR. The Reference in 2016 had about <code>expm1(beta_0)</code> = 398 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in urchin density between protection zones. Urchin density in each of the zones also incresed by about <code>expm1(year) * 100</code> = 4.9% per year from 2016 to 2025.</p>
+<p>There was a statistically significant difference in urchin density between each protection zone and the Reference. The zones in descending order of urchin density are: Reference, SMCA, New SMR, Old SMR. The Reference in 2016 had about <code>expm1(beta_0)</code> = 398 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in urchin density between protection zones. Urchin density in each of the zones also increased by about <code>expm1(year) * 100</code> = 4.9% per year from 2016 to 2025.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -762,7 +814,7 @@ env --&gt; |8| sarhor
 </div>
 </div>
 <p><strong>Table 2b</strong> Model 2 results of protection zone effect on understory brown algal density, including the estimated log, standard error, and P value for each term.</p>
-<p>There was a statistically significant difference in understory brown algal density between each protection zone and the Reference. The zones in descending order of brown algal denisty are: Old SMR, SMCA, New SMR, Reference. The Old SMR area in 2016 had about <code>expm1(beta_0 + beta_2)</code> = 198.34 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in understory brown algal density between protection zones. For New SMR and Old SMR, change in brown algal density per year was statistically different from the rate of change in the Reference. Brown algal density increased the quickest for New SMR.</p>
+<p>There was a statistically significant difference in understory brown algal density between each protection zone and the Reference. The zones in descending order of brown algal density are: Old SMR, SMCA, New SMR, Reference. The Old SMR area in 2016 had about <code>expm1(beta_0 + beta_2)</code> = 198.34 per transect. We reject the null hypotheses and conclude that there is enough evidence to detect a difference in understory brown algal density between protection zones. For New SMR and Old SMR, change in brown algal density per year was statistically different from the rate of change in the Reference. Brown algal density increased the quickest for New SMR.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
